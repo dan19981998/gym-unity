@@ -14,7 +14,7 @@
 
   <?php if (is_front_page()) : ?>
   <div class="announcement-bar">
-    <p>Book a free guided tour &amp; taster session at any of our 4 clubss. <a href="#" class="request-tour-btn">Request now &rarr;</a></p>
+    <p>Book a free guided tour &amp; taster session at any of our 4 clubs. <a href="#" class="request-tour-btn">Request now &rarr;</a></p>
   </div>
   <?php endif; ?>
 
