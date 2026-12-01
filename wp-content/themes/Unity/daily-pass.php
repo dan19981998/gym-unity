@@ -114,35 +114,58 @@ if ($dp_site !== '') {
       <div class="daily-pass-page__disclaimer" id="disclaimerStep" style="display:none;">
         <p class="daily-pass-page__disclaimer-hello">ASSUMPTION OF RISK</p>
 
-        <div class="daily-pass-page__progress" aria-label="Step 1 of 4">
+        <div class="daily-pass-page__progress" aria-label="Step 1 of 2">
           <span class="daily-pass-page__progress-step is-active"></span>
-          <span class="daily-pass-page__progress-step"></span>
-          <span class="daily-pass-page__progress-step"></span>
           <span class="daily-pass-page__progress-step"></span>
         </div>
 
-        <p class="daily-pass-page__disclaimer-text">I understand that participation in gym activities, including strength training and cardio nvolves inherent risks including injury, illness, serious injury, or death.</p>
-        <p class="daily-pass-page__disclaimer-text">I voluntarily participate at my own risk and accept full responsibility for my safety while using the facilities.</p>
+        <div class="daily-pass-page__parq-scroll-wrap">
+          <div class="daily-pass-page__parq-scroll" id="disclaimerScroll">
+            <h2 class="daily-pass-page__disclaimer-heading" style="margin-top:0;">Assumption of Risk</h2>
+            <p class="daily-pass-page__disclaimer-text">I understand that participation in gym activities, including strength training and cardio involves inherent risks including injury, illness, serious injury, or death.</p>
+            <p class="daily-pass-page__disclaimer-text">I voluntarily participate at my own risk and accept full responsibility for my safety while using the facilities.</p>
 
-        <h2 class="daily-pass-page__disclaimer-heading">health confirmation</h2>
+            <h2 class="daily-pass-page__disclaimer-heading">Health Confirmation</h2>
+            <p class="daily-pass-page__disclaimer-text">I am physically fit to exercise.</p>
+            <p class="daily-pass-page__disclaimer-text">I have no medical condition that would make exercise unsafe.</p>
 
-        <p class="daily-pass-page__disclaimer-text">I am physically fit to exercise.</p>
-        <p class="daily-pass-page__disclaimer-text">I have no medical condition that would make exercise unsafe.</p>
+            <h2 class="daily-pass-page__disclaimer-heading">Personal Responsibility</h2>
+            <p class="daily-pass-page__disclaimer-text">Use all equipment correctly and for its intended purpose only.</p>
+            <p class="daily-pass-page__disclaimer-text">Stop exercising immediately if I feel pain, dizziness, nausea, or unusual symptoms.</p>
+            <p class="daily-pass-page__disclaimer-text">Follow all gym rules, signage, and staff instructions.</p>
+            <p class="daily-pass-page__disclaimer-text">Report any accident or injury to staff as soon as possible.</p>
+
+            <h2 class="daily-pass-page__disclaimer-heading">Indemnity</h2>
+            <p class="daily-pass-page__disclaimer-text">To the fullest extent permitted by law, I agree to indemnify and hold harmless TDM Gym, its owners, staff, and representatives from any claims, losses, damages, or costs (including legal fees) arising from:</p>
+            <p class="daily-pass-page__disclaimer-text">• My use of the facilities,</p>
+            <p class="daily-pass-page__disclaimer-text">• My breach of gym rules,</p>
+            <p class="daily-pass-page__disclaimer-text">• My negligent or improper use of equipment,</p>
+            <p class="daily-pass-page__disclaimer-text">• Any injury or damage caused by me to another person.</p>
+
+            <div class="daily-pass-page__agreement-wrap">
+              <label class="daily-pass-page__checkbox daily-pass-page__disclaimer-checkbox">
+                <input type="checkbox" id="disclaimerAgreeCheckbox">
+                <span>I, <strong id="disclaimerAgreeName"></strong>, agree to these terms and confirm that I have read, understood and accept the assumption of risk, personal responsibility and indemnity.</span>
+              </label>
+            </div>
+          </div>
+          <div class="daily-pass-page__scrollbar" id="disclaimerScrollbar">
+            <div class="daily-pass-page__scrollbar-thumb" id="disclaimerScrollThumb"></div>
+          </div>
+        </div>
 
         <div class="daily-pass-page__button-row">
-        <button type="button" id="disclaimerBackBtn" class="daily-pass-page__btn-secondary">Back</button>
-          <button type="button" id="agreeBtn">I Agree</button>
+          <button type="button" id="disclaimerBackBtn" class="daily-pass-page__btn-secondary">Back</button>
+          <button type="button" id="agreeBtn" disabled>I Agree</button>
         </div>
       </div>
 
       <div class="daily-pass-page__disclaimer" id="parqStep" style="display:none;">
         <p class="daily-pass-page__disclaimer-hello">Physical Activity Readiness Questionnaire</p>
 
-        <div class="daily-pass-page__progress" aria-label="Step 2 of 4">
+        <div class="daily-pass-page__progress" aria-label="Step 2 of 2">
           <span class="daily-pass-page__progress-step is-active"></span>
           <span class="daily-pass-page__progress-step is-active"></span>
-          <span class="daily-pass-page__progress-step"></span>
-          <span class="daily-pass-page__progress-step"></span>
         </div>
 
         <div class="daily-pass-page__parq-scroll-wrap">
@@ -155,7 +178,7 @@ if ($dp_site !== '') {
             <span class="daily-pass-page__disclaimer-text">Yes</span>
           </label>
           <label class="daily-pass-page__answer">
-            <input type="checkbox" class="daily-pass-page__answer-check" name="parq1" data-value="No">
+            <input type="checkbox" class="daily-pass-page__answer-check" name="parq1" data-value="No" checked>
             <span class="daily-pass-page__disclaimer-text">No</span>
           </label>
         </div>
@@ -168,7 +191,7 @@ if ($dp_site !== '') {
             <span class="daily-pass-page__disclaimer-text">Yes</span>
           </label>
           <label class="daily-pass-page__answer">
-            <input type="checkbox" class="daily-pass-page__answer-check" name="parq2" data-value="No">
+            <input type="checkbox" class="daily-pass-page__answer-check" name="parq2" data-value="No" checked>
             <span class="daily-pass-page__disclaimer-text">No</span>
           </label>
         </div>
@@ -181,7 +204,7 @@ if ($dp_site !== '') {
             <span class="daily-pass-page__disclaimer-text">Yes</span>
           </label>
           <label class="daily-pass-page__answer">
-            <input type="checkbox" class="daily-pass-page__answer-check" name="parq3" data-value="No">
+            <input type="checkbox" class="daily-pass-page__answer-check" name="parq3" data-value="No" checked>
             <span class="daily-pass-page__disclaimer-text">No</span>
           </label>
         </div>
@@ -194,7 +217,7 @@ if ($dp_site !== '') {
             <span class="daily-pass-page__disclaimer-text">Yes</span>
           </label>
           <label class="daily-pass-page__answer">
-            <input type="checkbox" class="daily-pass-page__answer-check" name="parq4" data-value="No">
+            <input type="checkbox" class="daily-pass-page__answer-check" name="parq4" data-value="No" checked>
             <span class="daily-pass-page__disclaimer-text">No</span>
           </label>
         </div>
@@ -207,7 +230,7 @@ if ($dp_site !== '') {
             <span class="daily-pass-page__disclaimer-text">Yes</span>
           </label>
           <label class="daily-pass-page__answer">
-            <input type="checkbox" class="daily-pass-page__answer-check" name="parq5" data-value="No">
+            <input type="checkbox" class="daily-pass-page__answer-check" name="parq5" data-value="No" checked>
             <span class="daily-pass-page__disclaimer-text">No</span>
           </label>
         </div>
@@ -220,7 +243,7 @@ if ($dp_site !== '') {
             <span class="daily-pass-page__disclaimer-text">Yes</span>
           </label>
           <label class="daily-pass-page__answer">
-            <input type="checkbox" class="daily-pass-page__answer-check" name="parq6" data-value="No">
+            <input type="checkbox" class="daily-pass-page__answer-check" name="parq6" data-value="No" checked>
             <span class="daily-pass-page__disclaimer-text">No</span>
           </label>
         </div>
@@ -233,7 +256,7 @@ if ($dp_site !== '') {
             <span class="daily-pass-page__disclaimer-text">Yes</span>
           </label>
           <label class="daily-pass-page__answer">
-            <input type="checkbox" class="daily-pass-page__answer-check" name="parq7" data-value="No">
+            <input type="checkbox" class="daily-pass-page__answer-check" name="parq7" data-value="No" checked>
             <span class="daily-pass-page__disclaimer-text">No</span>
           </label>
         </div>
@@ -246,7 +269,7 @@ if ($dp_site !== '') {
             <span class="daily-pass-page__disclaimer-text">Yes</span>
           </label>
           <label class="daily-pass-page__answer">
-            <input type="checkbox" class="daily-pass-page__answer-check" name="parq8" data-value="No">
+            <input type="checkbox" class="daily-pass-page__answer-check" name="parq8" data-value="No" checked>
             <span class="daily-pass-page__disclaimer-text">No</span>
           </label>
         </div>
@@ -259,59 +282,8 @@ if ($dp_site !== '') {
         </div>
 
         <div class="daily-pass-page__button-row">
-        <button type="button" id="parqBackBtn" class="daily-pass-page__btn-secondary">Back</button>
-          <button type="button" id="parqContinueBtn">Continue</button>
-        </div>
-      </div>
-
-      <div class="daily-pass-page__disclaimer" id="step3" style="display:none;">
-        <p class="daily-pass-page__disclaimer-hello">Personal Responsibility</p>
-
-        <div class="daily-pass-page__progress" aria-label="Step 3 of 4">
-          <span class="daily-pass-page__progress-step is-active"></span>
-          <span class="daily-pass-page__progress-step is-active"></span>
-          <span class="daily-pass-page__progress-step is-active"></span>
-          <span class="daily-pass-page__progress-step"></span>
-        </div>
-
-        <p class="daily-pass-page__disclaimer-text">Use all equipment correctly and for its intended purpose only.</p>
-        <p class="daily-pass-page__disclaimer-text">Stop exercising immediately if I feel pain, dizziness, nausea, or unusual symptoms.</p>
-        <p class="daily-pass-page__disclaimer-text">Follow all gym rules, signage, and staff instructions.</p>
-        <p class="daily-pass-page__disclaimer-text">Report any accident or injury to staff as soon as possible.</p>
-
-        <div class="daily-pass-page__button-row">
-        <button type="button" id="step3BackBtn" class="daily-pass-page__btn-secondary">Back</button>
-          <button type="button" id="step3AgreeBtn">I Agree</button>
-        </div>
-      </div>
-
-      <div class="daily-pass-page__disclaimer" id="step4" style="display:none;">
-        <p class="daily-pass-page__disclaimer-hello">Indemnity</p>
-
-        <div class="daily-pass-page__progress" aria-label="Step 4 of 4">
-          <span class="daily-pass-page__progress-step is-active"></span>
-          <span class="daily-pass-page__progress-step is-active"></span>
-          <span class="daily-pass-page__progress-step is-active"></span>
-          <span class="daily-pass-page__progress-step is-active"></span>
-        </div>
-
-        <p class="daily-pass-page__disclaimer-text">To the fullest extent permitted by law, I agree to indemnify and hold harmless TDM Gym, its owners, staff, and representatives from any claims, losses, damages, or costs (including legal fees) arising from:</p>
-        <p class="daily-pass-page__disclaimer-text">My use of the facilities,</p>
-        <p class="daily-pass-page__disclaimer-text">My breach of gym rules,</p>
-        <p class="daily-pass-page__disclaimer-text">My negligent or improper use of equipment,</p>
-        <p class="daily-pass-page__disclaimer-text">Any injury or damage caused by me to another person.</p>
-
-        <div class="daily-pass-page__field daily-pass-page__sign-field">
-          <label for="signature">Signature</label>
-          <div class="daily-pass-page__sign-pad">
-            <canvas id="signature" class="daily-pass-page__sign-canvas"></canvas>
-            <button type="button" id="signClearBtn" class="daily-pass-page__sign-clear">Clear</button>
-          </div>
-        </div>
-
-        <div class="daily-pass-page__button-row">
-        <button type="button" id="step4BackBtn" class="daily-pass-page__btn-secondary">Back</button>
-          <button type="button" id="step4AgreeBtn">Complete</button>
+          <button type="button" id="parqBackBtn" class="daily-pass-page__btn-secondary">Back</button>
+          <button type="button" id="parqContinueBtn">Complete</button>
         </div>
       </div>
 
@@ -764,7 +736,7 @@ if ($dp_site !== '') {
 
             if (!hearAboutVal) { alert("Please tell us how you heard about us."); return; }
 
-            var submitBtn = document.getElementById("dailyPassSubmit");
+            var submitBtn = document.getElementById("parqContinueBtn") || document.getElementById("dailyPassSubmit");
             submitBtn.disabled = true;
             submitBtn.textContent = "Submitting...";
 
@@ -790,7 +762,7 @@ if ($dp_site !== '') {
                             marketing: marketingChecked ? "Yes" : "No",
                             guardianConsent: (guardianWrap && guardianWrap.style.display !== "none" && guardianCheck && guardianCheck.checked) ? "Yes" : "",
                             parq: parqVal,
-                            signature: window.getSignatureData ? window.getSignatureData() : ""
+                            signature: ""
                         }),
                         signal: controller.signal
                     }
@@ -798,7 +770,7 @@ if ($dp_site !== '') {
                 clearTimeout(timeout);
             } catch (e) {
                 submitBtn.disabled = false;
-                submitBtn.textContent = "Claim Now";
+                submitBtn.textContent = "Complete";
                 alert("Something went wrong. Please check your connection and try again.");
                 return;
             }
@@ -811,7 +783,7 @@ if ($dp_site !== '') {
                     msg = "Please enter a valid email address.";
                 }
                 submitBtn.disabled = false;
-                submitBtn.textContent = "Claim Now";
+                submitBtn.textContent = "Complete";
                 alert(msg);
                 return;
             }
@@ -825,25 +797,25 @@ if ($dp_site !== '') {
             var thankYou = document.getElementById("freeTrialThankYou");
             var subtitle = document.querySelector(".daily-pass-page__subtitle");
             var heading = document.querySelector(".daily-pass-page__heading");
-            var step4 = document.getElementById("step4");
+            var parq = document.getElementById("parqStep");
 
-            // Fade out form + title + subtitle
+            // Fade out form + title + subtitle + parq step
             form.style.transition = "opacity 0.4s ease";
             subtitle.style.transition = "opacity 0.4s ease";
             heading.style.transition = "opacity 0.4s ease";
             form.style.opacity = "0";
             subtitle.style.opacity = "0";
             heading.style.opacity = "0";
-            if (step4) {
-                step4.style.transition = "opacity 0.4s ease";
-                step4.style.opacity = "0";
+            if (parq) {
+                parq.style.transition = "opacity 0.4s ease";
+                parq.style.opacity = "0";
             }
 
             setTimeout(function() {
                 form.style.display = "none";
                 subtitle.style.display = "none";
                 heading.style.display = "none";
-                if (step4) step4.style.display = "none";
+                if (parq) parq.style.display = "none";
                 thankYou.style.display = "block";
                 thankYou.style.opacity = "0";
                 thankYou.offsetHeight;
@@ -887,10 +859,35 @@ if ($dp_site !== '') {
                     document.getElementById("visitDate").value = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
                     document.getElementById("dob").value = "";
                     if (typeof updateMinorGuardian === "function") updateMinorGuardian();
-                    if (window.clearSignature) window.clearSignature();
+
+                    // Reset disclaimer agreement & scroll
+                    hasScrolledDisclaimer = false;
+                    var agreeCheck = document.getElementById("disclaimerAgreeCheckbox");
+                    if (agreeCheck) agreeCheck.checked = false;
+                    var agreeBtn = document.getElementById("agreeBtn");
+                    if (agreeBtn) agreeBtn.disabled = true;
+                    var discScroll = document.getElementById("disclaimerScroll");
+                    if (discScroll) discScroll.scrollTop = 0;
+
+                    // Reset PARQ answers to No
+                    for (var p = 1; p <= 8; p++) {
+                        var grp = document.getElementsByName('parq' + p);
+                        for (var g = 0; g < grp.length; g++) {
+                            grp[g].checked = (grp[g].getAttribute('data-value') === 'No');
+                        }
+                    }
+                    var parqScroll = document.getElementById("parqScroll");
+                    if (parqScroll) parqScroll.scrollTop = 0;
+
+                    var parqBtn = document.getElementById("parqContinueBtn");
+                    if (parqBtn) {
+                        parqBtn.disabled = false;
+                        parqBtn.textContent = "Complete";
+                    }
+
                     var btn = document.getElementById("dailyPassSubmit");
                     btn.disabled = false;
-                    btn.textContent = "Claim Now";
+                    btn.textContent = "Continue";
                 }, 400);
             }
 
@@ -930,6 +927,21 @@ if ($dp_site !== '') {
                     return;
                 }
 
+                // Populate user's name into agreement checkbox text
+                var namePlaceholder = document.getElementById("disclaimerAgreeName");
+                if (namePlaceholder) {
+                    namePlaceholder.textContent = nameVal;
+                }
+
+                // Reset disclaimer state
+                hasScrolledDisclaimer = false;
+                var agreeCheck = document.getElementById("disclaimerAgreeCheckbox");
+                if (agreeCheck) agreeCheck.checked = false;
+                var agreeBtn = document.getElementById("agreeBtn");
+                if (agreeBtn) agreeBtn.disabled = true;
+                var discScroll = document.getElementById("disclaimerScroll");
+                if (discScroll) discScroll.scrollTop = 0;
+
                 var form = document.getElementById("freeTrialForm");
                 var disclaimer = document.getElementById("disclaimerStep");
                 form.style.transition = "opacity 0.4s ease";
@@ -941,6 +953,8 @@ if ($dp_site !== '') {
                     disclaimer.offsetHeight;
                     disclaimer.style.transition = "opacity 0.4s ease";
                     disclaimer.style.opacity = "1";
+                    if (typeof updateDisclaimerThumb === "function") updateDisclaimerThumb();
+                    checkDisclaimerScroll();
                 }, 400);
             });
         }
@@ -964,44 +978,12 @@ if ($dp_site !== '') {
             });
         }
 
-        // I Agree fades out the disclaimer and shows the PARQ step
-        var _agreeBtn = document.getElementById("agreeBtn");
-        if (_agreeBtn) {
-            _agreeBtn.addEventListener("click", function() {
-                var disclaimer = document.getElementById("disclaimerStep");
-                var parq = document.getElementById("parqStep");
-                disclaimer.style.transition = "opacity 0.4s ease";
-                disclaimer.style.opacity = "0";
-                setTimeout(function() {
-                    disclaimer.style.display = "none";
-                    parq.style.display = "block";
-                    parq.style.opacity = "0";
-                    parq.offsetHeight;
-                    parq.style.transition = "opacity 0.4s ease";
-                    parq.style.opacity = "1";
-                }, 400);
-            });
-        }
-
-        // PARQ answer boxes — only one can be checked at a time
-        var _parqChecks = document.querySelectorAll(".daily-pass-page__answer-check");
-        for (var _p = 0; _p < _parqChecks.length; _p++) {
-            _parqChecks[_p].addEventListener("change", function() {
-                if (this.checked) {
-                    var group = document.getElementsByName(this.name);
-                    for (var g = 0; g < group.length; g++) {
-                        if (group[g] !== this) group[g].checked = false;
-                    }
-                }
-            });
-        }
-
-        // Custom PARQ scrollbar — always visible on iPad (iOS ignores native scrollbar styling)
-        (function() {
-            var scrollEl = document.getElementById("parqScroll");
-            var track = document.getElementById("parqScrollbar");
-            var thumb = document.getElementById("parqScrollThumb");
-            if (!scrollEl || !track || !thumb) return;
+        // Reusable custom scrollbar helper
+        function setupCustomScrollbar(scrollId, trackId, thumbId, stepId, onScroll) {
+            var scrollEl = document.getElementById(scrollId);
+            var track = document.getElementById(trackId);
+            var thumb = document.getElementById(thumbId);
+            if (!scrollEl || !track || !thumb) return function() {};
 
             function updateThumb() {
                 var ch = scrollEl.clientHeight;
@@ -1011,23 +993,24 @@ if ($dp_site !== '') {
                 var trackH = track.clientHeight;
                 var thumbH = Math.max(28, (ch / sh) * trackH);
                 var maxThumbTop = trackH - thumbH;
-                var scrollRatio = scrollEl.scrollTop / (sh - ch);
+                var scrollRatio = (sh - ch) > 0 ? scrollEl.scrollTop / (sh - ch) : 0;
                 thumb.style.height = thumbH + "px";
                 thumb.style.top = (scrollRatio * maxThumbTop) + "px";
             }
 
-            scrollEl.addEventListener("scroll", updateThumb);
+            scrollEl.addEventListener("scroll", function() {
+                updateThumb();
+                if (onScroll) onScroll();
+            });
             window.addEventListener("resize", updateThumb);
 
-            // Recalculate whenever the PARQ step becomes visible
-            var _parqStepEl = document.getElementById("parqStep");
-            if (window.MutationObserver && _parqStepEl) {
+            var stepEl = document.getElementById(stepId);
+            if (window.MutationObserver && stepEl) {
                 new MutationObserver(function() {
-                    if (_parqStepEl.style.display !== "none") setTimeout(updateThumb, 50);
-                }).observe(_parqStepEl, { attributes: true, attributeFilter: ["style"] });
+                    if (stepEl.style.display !== "none") setTimeout(updateThumb, 50);
+                }).observe(stepEl, { attributes: true, attributeFilter: ["style"] });
             }
 
-            // Drag support for the thumb
             var dragging = false, startY = 0, startTop = 0;
             thumb.addEventListener("pointerdown", function(e) {
                 dragging = true;
@@ -1048,7 +1031,88 @@ if ($dp_site !== '') {
             thumb.addEventListener("pointerup", function() { dragging = false; });
 
             setTimeout(updateThumb, 100);
-        })();
+            return updateThumb;
+        }
+
+        // Disclaimer scroll tracking and button enable/disable
+        var hasScrolledDisclaimer = false;
+
+        function checkDisclaimerScroll() {
+            var scrollEl = document.getElementById("disclaimerScroll");
+            if (!scrollEl) return;
+            var atBottom = (scrollEl.scrollHeight - scrollEl.clientHeight <= 10) ||
+                           (scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 30);
+            if (atBottom) {
+                hasScrolledDisclaimer = true;
+            }
+            updateAgreeBtn();
+        }
+
+        function updateAgreeBtn() {
+            var agreeBtn = document.getElementById("agreeBtn");
+            var agreeCheck = document.getElementById("disclaimerAgreeCheckbox");
+            if (!agreeBtn) return;
+            var isChecked = agreeCheck && agreeCheck.checked;
+            agreeBtn.disabled = !(hasScrolledDisclaimer && isChecked);
+        }
+
+        var _agreeCheck = document.getElementById("disclaimerAgreeCheckbox");
+        if (_agreeCheck) {
+            _agreeCheck.addEventListener("change", updateAgreeBtn);
+        }
+
+        var updateDisclaimerThumb = setupCustomScrollbar(
+            "disclaimerScroll",
+            "disclaimerScrollbar",
+            "disclaimerScrollThumb",
+            "disclaimerStep",
+            checkDisclaimerScroll
+        );
+
+        var updateParqThumb = setupCustomScrollbar(
+            "parqScroll",
+            "parqScrollbar",
+            "parqScrollThumb",
+            "parqStep"
+        );
+
+        // I Agree fades out the disclaimer and shows the PARQ step
+        var _agreeBtn = document.getElementById("agreeBtn");
+        if (_agreeBtn) {
+            _agreeBtn.addEventListener("click", function() {
+                var agreeCheck = document.getElementById("disclaimerAgreeCheckbox");
+                if (!hasScrolledDisclaimer || !agreeCheck || !agreeCheck.checked) {
+                    alert("Please scroll through the terms and tick the agreement checkbox to continue.");
+                    return;
+                }
+                var disclaimer = document.getElementById("disclaimerStep");
+                var parq = document.getElementById("parqStep");
+                disclaimer.style.transition = "opacity 0.4s ease";
+                disclaimer.style.opacity = "0";
+                setTimeout(function() {
+                    disclaimer.style.display = "none";
+                    parq.style.display = "block";
+                    parq.style.opacity = "0";
+                    parq.offsetHeight;
+                    parq.style.transition = "opacity 0.4s ease";
+                    parq.style.opacity = "1";
+                    if (typeof updateParqThumb === "function") updateParqThumb();
+                }, 400);
+            });
+        }
+
+        // PARQ answer boxes — only one can be checked at a time
+        var _parqChecks = document.querySelectorAll(".daily-pass-page__answer-check");
+        for (var _p = 0; _p < _parqChecks.length; _p++) {
+            _parqChecks[_p].addEventListener("change", function() {
+                if (this.checked) {
+                    var group = document.getElementsByName(this.name);
+                    for (var g = 0; g < group.length; g++) {
+                        if (group[g] !== this) group[g].checked = false;
+                    }
+                }
+            });
+        }
 
         // Back button on PARQ returns to the disclaimer step
         var _parqBack = document.getElementById("parqBackBtn");
@@ -1065,193 +1129,30 @@ if ($dp_site !== '') {
                     disclaimer.offsetHeight;
                     disclaimer.style.transition = "opacity 0.4s ease";
                     disclaimer.style.opacity = "1";
+                    if (typeof updateDisclaimerThumb === "function") updateDisclaimerThumb();
                 }, 400);
             });
         }
 
-        // Continue button on PARQ shows step 3 (assumption of risk)
+        // Complete button on PARQ submits the form
         var _parqContinue = document.getElementById("parqContinueBtn");
         if (_parqContinue) {
             _parqContinue.addEventListener("click", function() {
-                var parq = document.getElementById("parqStep");
-                var step3 = document.getElementById("step3");
-                parq.style.transition = "opacity 0.4s ease";
-                parq.style.opacity = "0";
-                setTimeout(function() {
-                    parq.style.display = "none";
-                    step3.style.display = "block";
-                    step3.style.opacity = "0";
-                    step3.offsetHeight;
-                    step3.style.transition = "opacity 0.4s ease";
-                    step3.style.opacity = "1";
-                }, 400);
-            });
-        }
-
-        // Back button on step 3 returns to the PARQ step
-        var _step3Back = document.getElementById("step3BackBtn");
-        if (_step3Back) {
-            _step3Back.addEventListener("click", function() {
-                var parq = document.getElementById("parqStep");
-                var step3 = document.getElementById("step3");
-                step3.style.transition = "opacity 0.4s ease";
-                step3.style.opacity = "0";
-                setTimeout(function() {
-                    step3.style.display = "none";
-                    parq.style.display = "block";
-                    parq.style.opacity = "0";
-                    parq.offsetHeight;
-                    parq.style.transition = "opacity 0.4s ease";
-                    parq.style.opacity = "1";
-                }, 400);
-            });
-        }
-
-        // I Agree on step 3 shows step 4
-        var _step3Agree = document.getElementById("step3AgreeBtn");
-        if (_step3Agree) {
-            _step3Agree.addEventListener("click", function() {
-                var step3 = document.getElementById("step3");
-                var step4 = document.getElementById("step4");
-                step3.style.transition = "opacity 0.4s ease";
-                step3.style.opacity = "0";
-                setTimeout(function() {
-                    step3.style.display = "none";
-                    step4.style.display = "block";
-                    step4.style.opacity = "0";
-                    step4.offsetHeight;
-                    step4.style.transition = "opacity 0.4s ease";
-                    step4.style.opacity = "1";
-                }, 400);
-            });
-        }
-
-        // Back button on step 4 returns to step 3
-        var _step4Back = document.getElementById("step4BackBtn");
-        if (_step4Back) {
-            _step4Back.addEventListener("click", function() {
-                var step3 = document.getElementById("step3");
-                var step4 = document.getElementById("step4");
-                step4.style.transition = "opacity 0.4s ease";
-                step4.style.opacity = "0";
-                setTimeout(function() {
-                    step4.style.display = "none";
-                    step3.style.display = "block";
-                    step3.style.opacity = "0";
-                    step3.offsetHeight;
-                    step3.style.transition = "opacity 0.4s ease";
-                    step3.style.opacity = "1";
-                }, 400);
-            });
-        }
-
-        // Complete button on step 4 submits the form
-        var _step4Complete = document.getElementById("step4AgreeBtn");
-        if (_step4Complete) {
-            _step4Complete.addEventListener("click", function() {
-                if (window.isSignatureEmpty && window.isSignatureEmpty()) {
-                    alert("Please sign in the box.");
-                    return;
-                }
-                _step4Complete.disabled = true;
-                _step4Complete.textContent = "Submitting...";
+                _parqContinue.disabled = true;
+                _parqContinue.textContent = "Submitting...";
                 Promise.resolve(doSubmit()).finally(function() {
-                    // Re-enable if submission failed and we're still on step 4
-                    var step4 = document.getElementById("step4");
-                    if (step4 && step4.style.display !== "none") {
-                        _step4Complete.disabled = false;
-                        _step4Complete.textContent = "Complete";
+                    var parq = document.getElementById("parqStep");
+                    if (parq && parq.style.display !== "none") {
+                        _parqContinue.disabled = false;
+                        _parqContinue.textContent = "Complete";
                     }
                 });
             });
         }
 
-        // Signature drawing pad
-        (function() {
-            var canvas = document.getElementById("signature");
-            if (!canvas || !canvas.getContext) return;
-            var ctx = canvas.getContext("2d");
-            var drawing = false;
-            var hasSigned = false;
-            var lastX = 0, lastY = 0;
-            var ratio = window.devicePixelRatio || 1;
-
-            function resize() {
-                var rect = canvas.getBoundingClientRect();
-                if (!rect.width) return;
-                // Preserve current drawing across resize
-                var prev = hasSigned ? canvas.toDataURL() : null;
-                canvas.width = rect.width * ratio;
-                canvas.height = rect.height * ratio;
-                ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-                ctx.lineWidth = 2.5;
-                ctx.lineCap = "round";
-                ctx.lineJoin = "round";
-                ctx.strokeStyle = "#fff";
-                if (prev) {
-                    var img = new Image();
-                    img.onload = function() { ctx.drawImage(img, 0, 0, rect.width, rect.height); };
-                    img.src = prev;
-                }
-            }
-
-            function pos(e) {
-                var rect = canvas.getBoundingClientRect();
-                return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-            }
-
-            canvas.addEventListener("pointerdown", function(e) {
-                e.preventDefault();
-                drawing = true;
-                hasSigned = true;
-                var p = pos(e);
-                lastX = p.x; lastY = p.y;
-                ctx.beginPath();
-                ctx.moveTo(lastX, lastY);
-                ctx.lineTo(lastX + 0.1, lastY + 0.1);
-                ctx.stroke();
-                try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
-            }, { passive: false });
-            canvas.addEventListener("pointermove", function(e) {
-                if (!drawing) return;
-                e.preventDefault();
-                var p = pos(e);
-                ctx.beginPath();
-                ctx.moveTo(lastX, lastY);
-                ctx.lineTo(p.x, p.y);
-                ctx.stroke();
-                lastX = p.x; lastY = p.y;
-            }, { passive: false });
-            function stop() { drawing = false; }
-            canvas.addEventListener("pointerup", stop);
-            canvas.addEventListener("pointerleave", stop);
-            canvas.addEventListener("pointercancel", stop);
-
-            var clearBtn = document.getElementById("signClearBtn");
-            if (clearBtn) {
-                clearBtn.addEventListener("click", function() {
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                    hasSigned = false;
-                });
-            }
-
-            // Recalculate canvas size when step 4 becomes visible
-            var step4El = document.getElementById("step4");
-            if (window.MutationObserver && step4El) {
-                new MutationObserver(function() {
-                    if (step4El.style.display !== "none") setTimeout(resize, 50);
-                }).observe(step4El, { attributes: true, attributeFilter: ["style"] });
-            }
-            window.addEventListener("resize", resize);
-            setTimeout(resize, 100);
-
-            window.isSignatureEmpty = function() { return !hasSigned; };
-            window.getSignatureData = function() { return hasSigned ? canvas.toDataURL("image/png") : ""; };
-            window.clearSignature = function() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                hasSigned = false;
-            };
-        })();
+        window.isSignatureEmpty = function() { return false; };
+        window.getSignatureData = function() { return ""; };
+        window.clearSignature = function() {};
 
     </script>
 
@@ -1684,10 +1585,44 @@ font-family: heading, sans-serif;
     font-weight: bold;
     text-transform: uppercase;
     cursor: pointer;
+    transition: background 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+}
+.daily-pass-page__button-row button:disabled {
+    background: rgba(255, 255, 255, 0.18);
+    color: rgba(255, 255, 255, 0.35);
+    cursor: not-allowed;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    pointer-events: none;
 }
 .daily-pass-page__button-row .daily-pass-page__btn-secondary {
     background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Agreement checkbox inside scrollable terms */
+.daily-pass-page__agreement-wrap {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    padding-bottom: 8px;
+}
+.daily-pass-page__disclaimer-checkbox {
+    font-family: body, sans-serif;
+    font-size: 12px;
+    line-height: 18px;
+    text-transform: none;
+    align-items: flex-start;
+    margin-top: 0;
+    margin-bottom: 0;
+    gap: 12px;
+    cursor: pointer;
+}
+.daily-pass-page__disclaimer-checkbox input[type="checkbox"] {
+    flex-shrink: 0;
+}
+.daily-pass-page__disclaimer-checkbox strong {
+    color: #fff;
+    text-decoration: underline;
 }
 
 /* PARQ answer boxes */
