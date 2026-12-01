@@ -300,7 +300,10 @@ $dp_rosa_src = file_exists($dp_rosa_path) ? 'data:image/png;base64,' . base64_en
         <p>Thank you, enjoy your session.</p>
         <div class="daily-pass-page__drink-notification" id="drinkNotification" style="display:none;">
           <span class="daily-pass-page__drink-icon">⚡</span>
-          <p class="daily-pass-page__drink-text">Collect your <strong id="drinkNotificationName">Monster Energy</strong> at reception!</p>
+          <div class="daily-pass-page__drink-content">
+            <p class="daily-pass-page__drink-badge">Drink Added</p>
+            <p class="daily-pass-page__drink-text">Show this screen at reception to collect your ice-cold <strong id="drinkNotificationName">Monster Ultra</strong>!</p>
+          </div>
         </div>
         <button type="button" class="daily-pass-page__learn-more" id="backToFormBtn">Back</button>
       </div>
@@ -312,31 +315,33 @@ $dp_rosa_src = file_exists($dp_rosa_path) ? 'data:image/png;base64,' . base64_en
   <div class="drink-popup__backdrop" id="drinkPopupBackdrop"></div>
   <div class="drink-popup__modal">
     <button type="button" class="drink-popup__close" id="drinkPopupClose" aria-label="Close popup">&times;</button>
-    <p class="drink-popup__tag">United Through Fitness</p>
+    <p class="drink-popup__tag">Pre-Workout Fuel</p>
     <h2 class="drink-popup__heading" id="drinkPopupHeading">Fuel Your Workout</h2>
-    <p class="drink-popup__sub">Grab an ice-cold Monster to collect at reception, or skip to continue.</p>
+    <p class="drink-popup__sub">Grab an ice-cold Monster Energy at reception to power your session today.</p>
 
     <div class="drink-popup__grid">
       <div class="drink-popup__card" data-drink="Monster Ultra" role="button" tabindex="0">
+        <span class="drink-popup__badge">Zero Sugar</span>
         <div class="drink-popup__image-wrap">
           <img src="<?php echo $dp_ultra_src; ?>" alt="Monster Ultra" class="drink-popup__can-img">
         </div>
         <h3 class="drink-popup__drink-title">Monster Ultra</h3>
-        <p class="drink-popup__drink-desc">Zero Sugar • 500ml</p>
-        <button type="button" class="drink-popup__select-btn">Select</button>
+        <p class="drink-popup__drink-desc">Crisp Citrus • 500ml</p>
+        <button type="button" class="drink-popup__select-btn">+ Add To Workout</button>
       </div>
 
       <div class="drink-popup__card" data-drink="Monster Ultra Rosa" role="button" tabindex="0">
+        <span class="drink-popup__badge">Zero Sugar</span>
         <div class="drink-popup__image-wrap">
           <img src="<?php echo $dp_rosa_src; ?>" alt="Monster Ultra Rosa" class="drink-popup__can-img">
         </div>
         <h3 class="drink-popup__drink-title">Monster Ultra Rosa</h3>
-        <p class="drink-popup__drink-desc">Zero Sugar • 500ml</p>
-        <button type="button" class="drink-popup__select-btn">Select</button>
+        <p class="drink-popup__drink-desc">Berry Blend • 500ml</p>
+        <button type="button" class="drink-popup__select-btn">+ Add To Workout</button>
       </div>
     </div>
 
-    <button type="button" class="drink-popup__skip" id="drinkPopupSkip">No thanks, continue</button>
+    <button type="button" class="drink-popup__skip" id="drinkPopupSkip">No thanks, I'll train without a drink</button>
   </div>
 </div>
 
@@ -1872,9 +1877,9 @@ font-family: heading, sans-serif;
 .drink-popup__modal {
     position: relative;
     z-index: 2;
-    background: rgba(10, 18, 28, 0.88);
+    background: rgba(16, 16, 18, 0.95);
     border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     max-width: 540px;
     width: 100%;
     padding: 30px 26px 22px;
@@ -1943,9 +1948,9 @@ font-family: heading, sans-serif;
     margin-bottom: 18px;
 }
 .drink-popup__card {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    padding: 16px 14px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 16px 14px 14px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1955,26 +1960,41 @@ font-family: heading, sans-serif;
 }
 .drink-popup__card:hover,
 .drink-popup__card:focus {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: #004BA6;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 75, 166, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
     outline: none;
 }
+.drink-popup__badge {
+    display: inline-block;
+    font-family: heading, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 3px 8px;
+    margin-bottom: 8px;
+}
 .drink-popup__image-wrap {
-    height: 140px;
+    height: 165px;
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 12px;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.06) 0%, transparent 70%);
 }
 .drink-popup__can-img {
-    max-height: 135px;
+    height: 160px;
+    max-height: 160px;
     max-width: 100%;
     width: auto;
-    height: auto;
     object-fit: contain;
-    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
     transition: transform 0.25s ease;
 }
 .drink-popup__card:hover .drink-popup__can-img {
@@ -1993,40 +2013,41 @@ font-family: heading, sans-serif;
     font-family: body, sans-serif;
     font-size: 11px;
     color: rgba(255, 255, 255, 0.6);
-    margin: 0 0 10px;
+    margin: 0 0 12px;
 }
 .drink-popup__select-btn {
-    background: #004BA6;
-    color: #fff;
+    background: #ffffff;
+    color: #000000;
     border: none;
-    padding: 9px 16px;
+    padding: 12px 16px;
     font-family: heading, sans-serif;
-    font-size: 12px;
-    font-weight: bold;
+    font-size: 13px;
+    font-weight: 900;
     text-transform: uppercase;
     cursor: pointer;
     width: 100%;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.8px;
     border-radius: 0;
-    transition: background 0.2s ease;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     pointer-events: none; /* card handles click */
 }
 .drink-popup__card:hover .drink-popup__select-btn {
-    background: #00387b;
+    background: #f0f0f0;
+    box-shadow: 0 4px 16px rgba(255, 255, 255, 0.25);
 }
 .drink-popup__skip {
     background: transparent;
     border: none;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.45);
     font-family: body, sans-serif;
     font-size: 12px;
     cursor: pointer;
     text-decoration: underline;
-    padding: 6px 12px;
+    padding: 8px 14px;
     transition: color 0.2s ease;
 }
 .drink-popup__skip:hover {
-    color: #fff;
+    color: rgba(255, 255, 255, 0.8);
 }
 
 /* Thank you screen drink badge */
@@ -2034,31 +2055,42 @@ font-family: heading, sans-serif;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    padding: 12px 20px;
-    margin: 0 auto 20px;
-    max-width: 440px;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 14px 22px;
+    margin: 0 auto 24px;
+    max-width: 460px;
     border-radius: 0;
     box-sizing: border-box;
 }
 .daily-pass-page__drink-icon {
-    font-size: 20px;
+    font-size: 26px;
     flex-shrink: 0;
+}
+.daily-pass-page__drink-content {
+    text-align: left;
+}
+.daily-pass-page__drink-badge {
+    font-family: heading, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0 0 2px;
 }
 .daily-pass-page__drink-text {
     font-family: body, sans-serif;
-    font-size: 13px;
+    font-size: 14px;
     color: #fff;
     margin: 0;
-    line-height: 18px;
-    text-align: left;
+    line-height: 20px;
 }
 .daily-pass-page__drink-text strong {
     color: #fff;
     text-decoration: underline;
-    text-transform: uppercase;
+    font-weight: bold;
 }
 
 /*  2000px */
@@ -2149,13 +2181,18 @@ font-family: heading, sans-serif;
         gap: 10px;
     }
     .drink-popup__image-wrap {
-        height: 110px;
+        height: 125px;
     }
     .drink-popup__can-img {
-        max-height: 105px;
+        height: 120px;
+        max-height: 120px;
     }
     .drink-popup__drink-title {
         font-size: 12px;
+    }
+    .drink-popup__select-btn {
+        padding: 9px 8px;
+        font-size: 11px;
     }
 }
 /* Custom Keyboard */
