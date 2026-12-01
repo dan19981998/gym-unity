@@ -289,11 +289,125 @@ if ($dp_site !== '') {
 
       <div class="daily-pass-page__thank-you" id="freeTrialThankYou" style="display:none;">
         <p>Thank you, enjoy your session.</p>
+        <div class="daily-pass-page__drink-notification" id="drinkNotification" style="display:none;">
+          <span class="daily-pass-page__drink-icon">⚡</span>
+          <p class="daily-pass-page__drink-text">Collect your <strong id="drinkNotificationName">Monster Energy</strong> at reception!</p>
+        </div>
         <button type="button" class="daily-pass-page__learn-more" id="backToFormBtn">Back</button>
       </div>
     </div>
   </div>
 </main>
+
+<div class="drink-popup" id="drinkPopup" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="drinkPopupHeading">
+  <div class="drink-popup__backdrop" id="drinkPopupBackdrop"></div>
+  <div class="drink-popup__modal">
+    <button type="button" class="drink-popup__close" id="drinkPopupClose" aria-label="Close popup">&times;</button>
+    <p class="drink-popup__tag">Energy Boost</p>
+    <h2 class="drink-popup__heading" id="drinkPopupHeading">Would you like a drink with your workout?</h2>
+    <p class="drink-popup__sub">Select an ice-cold Monster Energy to collect at reception.</p>
+
+    <div class="drink-popup__grid">
+      <div class="drink-popup__card" data-drink="Monster Energy Original" role="button" tabindex="0">
+        <div class="drink-popup__image-wrap">
+          <svg class="drink-popup__can-svg" viewBox="0 0 74 146" width="70" height="138" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Monster Energy Original">
+            <defs>
+              <linearGradient id="canBodyOrig" x1="0" y1="0" x2="74" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#181818"/>
+                <stop offset="25%" stop-color="#2d2d2d"/>
+                <stop offset="60%" stop-color="#151515"/>
+                <stop offset="85%" stop-color="#222222"/>
+                <stop offset="100%" stop-color="#0a0a0a"/>
+              </linearGradient>
+              <linearGradient id="silverRimOrig" x1="0" y1="0" x2="74" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8a929a"/>
+                <stop offset="30%" stop-color="#dce1e6"/>
+                <stop offset="60%" stop-color="#727982"/>
+                <stop offset="100%" stop-color="#4a5058"/>
+              </linearGradient>
+              <linearGradient id="greenClaw" x1="0" y1="0" x2="0" y2="70" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6aff2a"/>
+                <stop offset="100%" stop-color="#34d800"/>
+              </linearGradient>
+              <filter id="glowGreen" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="1.5" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+            <path d="M12 12C12 7.5 18 5 37 5C56 5 62 7.5 62 12V18L66 24V132L61 138C61 141 54 142 37 142C20 142 13 141 13 138L8 132V24L12 18V12Z" fill="url(#canBodyOrig)"/>
+            <ellipse cx="37" cy="11" rx="25" ry="5.5" fill="url(#silverRimOrig)" />
+            <ellipse cx="37" cy="10" rx="22" ry="4" fill="#111" opacity="0.6"/>
+            <ellipse cx="37" cy="9.5" rx="14" ry="2.5" fill="url(#silverRimOrig)" />
+            <rect x="34" y="8" width="6" height="3" rx="1.5" fill="#a0aab4"/>
+            <path d="M14 24H21V132H14V24Z" fill="#ffffff" opacity="0.08"/>
+            <path d="M10 24H12V132H10V24Z" fill="#ffffff" opacity="0.12"/>
+            <g filter="url(#glowGreen)">
+              <path d="M21 44L23 48L22 64L25 78L22 92L19 78L20 63L18 47L21 44Z" fill="url(#greenClaw)"/>
+              <path d="M34 38L38 42L36 60L40 76L35 96L32 76L33 59L31 43L34 38Z" fill="url(#greenClaw)"/>
+              <path d="M49 46L53 50L51 65L55 80L51 94L48 81L50 64L47 50L49 46Z" fill="url(#greenClaw)"/>
+            </g>
+            <text x="37" y="108" font-family="sans-serif" font-weight="900" font-size="6" fill="#39ff14" text-anchor="middle" letter-spacing="1.2">MONSTER</text>
+            <text x="37" y="115" font-family="sans-serif" font-weight="700" font-size="4.5" fill="#ffffff" text-anchor="middle" letter-spacing="1">ENERGY</text>
+            <ellipse cx="37" cy="138" rx="24" ry="4" fill="url(#silverRimOrig)"/>
+            <ellipse cx="37" cy="137" rx="22" ry="3" fill="#111" opacity="0.4"/>
+          </svg>
+        </div>
+        <h3 class="drink-popup__drink-title">Monster Energy</h3>
+        <p class="drink-popup__drink-desc">Original Green • 500ml</p>
+        <button type="button" class="drink-popup__select-btn">Select</button>
+      </div>
+
+      <div class="drink-popup__card" data-drink="Monster Ultra White" role="button" tabindex="0">
+        <div class="drink-popup__image-wrap">
+          <svg class="drink-popup__can-svg" viewBox="0 0 74 146" width="70" height="138" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Monster Ultra White">
+            <defs>
+              <linearGradient id="canBodyUltra" x1="0" y1="0" x2="74" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ced5dc"/>
+                <stop offset="25%" stop-color="#ffffff"/>
+                <stop offset="65%" stop-color="#e8ecf0"/>
+                <stop offset="85%" stop-color="#f4f6f8"/>
+                <stop offset="100%" stop-color="#b8c0c8"/>
+              </linearGradient>
+              <linearGradient id="silverRimUltra" x1="0" y1="0" x2="74" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8a929a"/>
+                <stop offset="30%" stop-color="#dce1e6"/>
+                <stop offset="60%" stop-color="#727982"/>
+                <stop offset="100%" stop-color="#4a5058"/>
+              </linearGradient>
+              <linearGradient id="silverClaw" x1="0" y1="0" x2="0" y2="70" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#37474f"/>
+                <stop offset="50%" stop-color="#546e7a"/>
+                <stop offset="100%" stop-color="#263238"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 12C12 7.5 18 5 37 5C56 5 62 7.5 62 12V18L66 24V132L61 138C61 141 54 142 37 142C20 142 13 141 13 138L8 132V24L12 18V12Z" fill="url(#canBodyUltra)"/>
+            <ellipse cx="37" cy="11" rx="25" ry="5.5" fill="url(#silverRimUltra)" />
+            <ellipse cx="37" cy="10" rx="22" ry="4" fill="#a0aab4" opacity="0.4"/>
+            <ellipse cx="37" cy="9.5" rx="14" ry="2.5" fill="url(#silverRimUltra)" />
+            <rect x="34" y="8" width="6" height="3" rx="1.5" fill="#cfd8dc"/>
+            <path d="M10 32H64M10 40H64M10 100H64M10 124H64" stroke="#cfd8dc" stroke-width="0.8" opacity="0.6" stroke-dasharray="2 2"/>
+            <path d="M14 24H21V132H14V24Z" fill="#ffffff" opacity="0.4"/>
+            <path d="M10 24H12V132H10V24Z" fill="#ffffff" opacity="0.6"/>
+            <g>
+              <path d="M21 44L23 48L22 64L25 78L22 92L19 78L20 63L18 47L21 44Z" fill="url(#silverClaw)"/>
+              <path d="M34 38L38 42L36 60L40 76L35 96L32 76L33 59L31 43L34 38Z" fill="url(#silverClaw)"/>
+              <path d="M49 46L53 50L51 65L55 80L51 94L48 81L50 64L47 50L49 46Z" fill="url(#silverClaw)"/>
+            </g>
+            <text x="37" y="108" font-family="sans-serif" font-weight="900" font-size="6" fill="#263238" text-anchor="middle" letter-spacing="1.2">MONSTER</text>
+            <text x="37" y="115" font-family="sans-serif" font-weight="700" font-size="4.5" fill="#37474f" text-anchor="middle" letter-spacing="1">ZERO ULTRA</text>
+            <ellipse cx="37" cy="138" rx="24" ry="4" fill="url(#silverRimUltra)"/>
+            <ellipse cx="37" cy="137" rx="22" ry="3" fill="#cfd8dc" opacity="0.5"/>
+          </svg>
+        </div>
+        <h3 class="drink-popup__drink-title">Monster Ultra</h3>
+        <p class="drink-popup__drink-desc">Zero Sugar • 500ml</p>
+        <button type="button" class="drink-popup__select-btn">Select</button>
+      </div>
+    </div>
+
+    <button type="button" class="drink-popup__skip" id="drinkPopupSkip">No thanks, continue</button>
+  </div>
+</div>
 
 <div class="custom-kb" id="customKeyboard">
   <div class="custom-kb__rows" id="kbRows"></div>
@@ -762,7 +876,8 @@ if ($dp_site !== '') {
                             marketing: marketingChecked ? "Yes" : "No",
                             guardianConsent: (guardianWrap && guardianWrap.style.display !== "none" && guardianCheck && guardianCheck.checked) ? "Yes" : "",
                             parq: parqVal,
-                            signature: ""
+                            signature: "",
+                            drink: selectedDrink || ""
                         }),
                         signal: controller.signal
                     }
@@ -816,6 +931,17 @@ if ($dp_site !== '') {
                 subtitle.style.display = "none";
                 heading.style.display = "none";
                 if (parq) parq.style.display = "none";
+
+                // Show selected drink collection notification if a drink was chosen
+                var drinkNotice = document.getElementById("drinkNotification");
+                var drinkNameEl = document.getElementById("drinkNotificationName");
+                if (selectedDrink && drinkNotice && drinkNameEl) {
+                    drinkNameEl.textContent = selectedDrink;
+                    drinkNotice.style.display = "flex";
+                } else if (drinkNotice) {
+                    drinkNotice.style.display = "none";
+                }
+
                 thankYou.style.display = "block";
                 thankYou.style.opacity = "0";
                 thankYou.offsetHeight;
@@ -868,6 +994,12 @@ if ($dp_site !== '') {
                     if (agreeBtn) agreeBtn.disabled = true;
                     var discScroll = document.getElementById("disclaimerScroll");
                     if (discScroll) discScroll.scrollTop = 0;
+
+                    // Reset drink popup state
+                    selectedDrink = "";
+                    var drinkNotice = document.getElementById("drinkNotification");
+                    if (drinkNotice) drinkNotice.style.display = "none";
+                    if (typeof closeDrinkPopup === "function") closeDrinkPopup();
 
                     // Reset PARQ answers to No
                     for (var p = 1; p <= 8; p++) {
@@ -1076,7 +1208,45 @@ if ($dp_site !== '') {
             "parqStep"
         );
 
-        // I Agree fades out the disclaimer and shows the PARQ step
+        var selectedDrink = "";
+
+        function openDrinkPopup() {
+            var popup = document.getElementById("drinkPopup");
+            if (!popup) {
+                goToParq();
+                return;
+            }
+            popup.style.display = "flex";
+            popup.offsetHeight;
+            popup.classList.add("is-open");
+        }
+
+        function closeDrinkPopup() {
+            var popup = document.getElementById("drinkPopup");
+            if (!popup) return;
+            popup.classList.remove("is-open");
+            setTimeout(function() {
+                popup.style.display = "none";
+            }, 300);
+        }
+
+        function goToParq() {
+            var disclaimer = document.getElementById("disclaimerStep");
+            var parq = document.getElementById("parqStep");
+            disclaimer.style.transition = "opacity 0.4s ease";
+            disclaimer.style.opacity = "0";
+            setTimeout(function() {
+                disclaimer.style.display = "none";
+                parq.style.display = "block";
+                parq.style.opacity = "0";
+                parq.offsetHeight;
+                parq.style.transition = "opacity 0.4s ease";
+                parq.style.opacity = "1";
+                if (typeof updateParqThumb === "function") updateParqThumb();
+            }, 400);
+        }
+
+        // I Agree fades out the disclaimer and triggers the drink advert popup
         var _agreeBtn = document.getElementById("agreeBtn");
         if (_agreeBtn) {
             _agreeBtn.addEventListener("click", function() {
@@ -1085,19 +1255,36 @@ if ($dp_site !== '') {
                     alert("Please scroll through the terms and tick the agreement checkbox to continue.");
                     return;
                 }
-                var disclaimer = document.getElementById("disclaimerStep");
-                var parq = document.getElementById("parqStep");
-                disclaimer.style.transition = "opacity 0.4s ease";
-                disclaimer.style.opacity = "0";
-                setTimeout(function() {
-                    disclaimer.style.display = "none";
-                    parq.style.display = "block";
-                    parq.style.opacity = "0";
-                    parq.offsetHeight;
-                    parq.style.transition = "opacity 0.4s ease";
-                    parq.style.opacity = "1";
-                    if (typeof updateParqThumb === "function") updateParqThumb();
-                }, 400);
+                openDrinkPopup();
+            });
+        }
+
+        // Drink popup dismiss and selection handlers
+        var _drinkClose = document.getElementById("drinkPopupClose");
+        var _drinkSkip = document.getElementById("drinkPopupSkip");
+        var _drinkBackdrop = document.getElementById("drinkPopupBackdrop");
+
+        function handleDrinkDismiss() {
+            closeDrinkPopup();
+            goToParq();
+        }
+
+        if (_drinkClose) _drinkClose.addEventListener("click", handleDrinkDismiss);
+        if (_drinkSkip) _drinkSkip.addEventListener("click", handleDrinkDismiss);
+        if (_drinkBackdrop) _drinkBackdrop.addEventListener("click", handleDrinkDismiss);
+
+        var _drinkCards = document.querySelectorAll(".drink-popup__card");
+        for (var _dc = 0; _dc < _drinkCards.length; _dc++) {
+            _drinkCards[_dc].addEventListener("click", function() {
+                selectedDrink = this.getAttribute("data-drink") || "";
+                closeDrinkPopup();
+                goToParq();
+            });
+            _drinkCards[_dc].addEventListener("keydown", function(e) {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    this.click();
+                }
             });
         }
 
@@ -1705,6 +1892,230 @@ font-family: heading, sans-serif;
     border-radius: 4px;
 }
 
+/* Drink advert popup modal */
+.drink-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+.drink-popup.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+.drink-popup__backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(3, 10, 18, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+.drink-popup__modal {
+    position: relative;
+    z-index: 2;
+    background: rgba(14, 23, 33, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    max-width: 560px;
+    width: 100%;
+    padding: 32px 28px 24px;
+    box-sizing: border-box;
+    text-align: center;
+    border-radius: 4px;
+    transform: translateY(12px);
+    transition: transform 0.3s ease;
+}
+.drink-popup.is-open .drink-popup__modal {
+    transform: translateY(0);
+}
+.drink-popup__close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+.drink-popup__close:hover {
+    color: #fff;
+    transform: scale(1.15);
+}
+.drink-popup__tag {
+    font-family: heading, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #39ff14;
+    margin: 0 0 6px;
+}
+.drink-popup__heading {
+    font-family: heading, sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #fff;
+    margin: 0 0 8px;
+    line-height: 28px;
+}
+.drink-popup__sub {
+    font-family: body, sans-serif;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0 0 22px;
+    line-height: 18px;
+}
+.drink-popup__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.drink-popup__card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 18px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.drink-popup__card:hover,
+.drink-popup__card:focus {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: #004BA6;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+    outline: none;
+}
+.drink-popup__card[data-drink*="Original"]:hover,
+.drink-popup__card[data-drink*="Original"]:focus {
+    border-color: #39ff14;
+    box-shadow: 0 10px 24px rgba(57, 255, 20, 0.15);
+}
+.drink-popup__card[data-drink*="Ultra"]:hover,
+.drink-popup__card[data-drink*="Ultra"]:focus {
+    border-color: #ffffff;
+    box-shadow: 0 10px 24px rgba(255, 255, 255, 0.15);
+}
+.drink-popup__image-wrap {
+    height: 142px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+.drink-popup__can-svg {
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.4));
+    transition: transform 0.2s ease;
+}
+.drink-popup__card:hover .drink-popup__can-svg {
+    transform: scale(1.04);
+}
+.drink-popup__drink-title {
+    font-family: heading, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #fff;
+    margin: 0 0 3px;
+    letter-spacing: 0.5px;
+}
+.drink-popup__drink-desc {
+    font-family: body, sans-serif;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0 0 12px;
+}
+.drink-popup__select-btn {
+    background: #004BA6;
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    font-family: heading, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    width: 100%;
+    letter-spacing: 0.5px;
+    transition: background 0.2s ease;
+    pointer-events: none; /* card handles click */
+}
+.drink-popup__card:hover .drink-popup__select-btn {
+    background: #00387b;
+}
+.drink-popup__skip {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.55);
+    font-family: body, sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 6px 12px;
+    transition: color 0.2s ease;
+}
+.drink-popup__skip:hover {
+    color: #fff;
+}
+
+/* Thank you screen drink badge */
+.daily-pass-page__drink-notification {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(0, 75, 166, 0.3);
+    border: 1px solid #004BA6;
+    padding: 14px 22px;
+    margin: 0 auto 24px;
+    max-width: 440px;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+.daily-pass-page__drink-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+}
+.daily-pass-page__drink-text {
+    font-family: body, sans-serif;
+    font-size: 14px;
+    color: #fff;
+    margin: 0;
+    line-height: 20px;
+    text-align: left;
+}
+.daily-pass-page__drink-text strong {
+    color: #39ff14;
+    text-transform: uppercase;
+}
+
 /*  2000px */
 @media (max-width: 2000px) {
     .daily-pass-page__content {
@@ -1777,9 +2188,30 @@ font-family: heading, sans-serif;
     .daily-pass-page__title {
         font-size: 18px;
         margin-bottom: 10px;
-       }
+    }
     .daily-pass-page__heading {
         font-size: 8vw;
+    }
+    .drink-popup__modal {
+        padding: 24px 16px 18px;
+    }
+    .drink-popup__heading {
+        font-size: 18px;
+        line-height: 22px;
+    }
+    .drink-popup__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    .drink-popup__image-wrap {
+        height: 110px;
+    }
+    .drink-popup__can-svg {
+        width: 55px;
+        height: 108px;
+    }
+    .drink-popup__drink-title {
+        font-size: 12px;
     }
 }
 /* Custom Keyboard */
