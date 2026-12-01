@@ -1,0 +1,54 @@
+
+name: Deploy GymUnity to Staging
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gymunity-staging
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.SITEGROUND_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' '[c1109938.sgvps.net]:18765 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICLkuhk1igXpCiia7UFZphFAkY/rmRRagJt7HRbZdTuT' > ~/.ssh/known_hosts
+
+      - name: Deploy staging theme
+        run: |
+          set -euo pipefail
+
+          TARGET="/home/customer/www/staging5.gymunity.co.uk/public_html/wp-content/themes/Unity"
+          REMOTE="u116-en5de9lgkobf@c1109938.sgvps.net"
+          SSH="ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -p 18765"
+
+          $SSH "$REMOTE" "test -d '$TARGET' && test ! -L '$TARGET' && test \"\$(realpath '$TARGET')\" = '$TARGET'"
+
+          rsync -avz \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.DS_Store' \
+            --exclude='._*' \
+            --exclude='node_modules/' \
+            --exclude='.env*' \
+            --exclude='*.log' \
+            --exclude='*.pem' \
+            --exclude='*.key' \
+            -e "$SSH" \
+            wp-content/themes/Unity/ "$REMOTE:$TARGET/"
