@@ -17,6 +17,15 @@ $dp_back_url = home_url('/day-pass-flow/');
 if ($dp_site !== '') {
     $dp_back_url = add_query_arg('site', $dp_site, $dp_back_url);
 }
+
+// Prepare image sources for Monster drink popup (base64 inline ensures images render instantly with no 404s)
+$dp_ultra_path = __DIR__ . '/ultra.png';
+if (!file_exists($dp_ultra_path)) $dp_ultra_path = __DIR__ . '/assets/images/ultra.png';
+$dp_ultra_src = file_exists($dp_ultra_path) ? 'data:image/png;base64,' . base64_encode(file_get_contents($dp_ultra_path)) : (function_exists('get_template_directory_uri') ? esc_url(get_template_directory_uri() . '/assets/images/ultra.png') : '');
+
+$dp_rosa_path = __DIR__ . '/rosa.png';
+if (!file_exists($dp_rosa_path)) $dp_rosa_path = __DIR__ . '/assets/images/rosa.png';
+$dp_rosa_src = file_exists($dp_rosa_path) ? 'data:image/png;base64,' . base64_encode(file_get_contents($dp_rosa_path)) : (function_exists('get_template_directory_uri') ? esc_url(get_template_directory_uri() . '/assets/images/rosa.png') : '');
 ?>
 <!DOCTYPE html>
 <html>
@@ -310,7 +319,7 @@ if ($dp_site !== '') {
     <div class="drink-popup__grid">
       <div class="drink-popup__card" data-drink="Monster Ultra" role="button" tabindex="0">
         <div class="drink-popup__image-wrap">
-          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/ultra.png" alt="Monster Ultra" class="drink-popup__can-img">
+          <img src="<?php echo $dp_ultra_src; ?>" alt="Monster Ultra" class="drink-popup__can-img">
         </div>
         <h3 class="drink-popup__drink-title">Monster Ultra</h3>
         <p class="drink-popup__drink-desc">Zero Sugar • 500ml</p>
@@ -319,17 +328,13 @@ if ($dp_site !== '') {
 
       <div class="drink-popup__card" data-drink="Monster Ultra Rosa" role="button" tabindex="0">
         <div class="drink-popup__image-wrap">
-          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/rosa.png" alt="Monster Ultra Rosa" class="drink-popup__can-img">
+          <img src="<?php echo $dp_rosa_src; ?>" alt="Monster Ultra Rosa" class="drink-popup__can-img">
         </div>
         <h3 class="drink-popup__drink-title">Monster Ultra Rosa</h3>
         <p class="drink-popup__drink-desc">Zero Sugar • 500ml</p>
         <button type="button" class="drink-popup__select-btn">Select</button>
       </div>
     </div>
-
-    <button type="button" class="drink-popup__skip" id="drinkPopupSkip">No thanks, continue</button>
-  </div>
-</div>
 
     <button type="button" class="drink-popup__skip" id="drinkPopupSkip">No thanks, continue</button>
   </div>
