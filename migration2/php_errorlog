@@ -1,0 +1,26 @@
+[19-Jan-2026 16:46:17 UTC] PHP Warning:  "continue" targeting switch is equivalent to "break". Did you mean to use "continue 2"? in /home/customer/www/gymunity.co.uk/public_html/migration2/wp-content/plugins/essential-grid/includes/item-skin.class.php on line 1422
+[19-Jan-2026 16:46:17 UTC] PHP Warning:  The magic method Vc_Manager::__wakeup() must have public visibility in /home/customer/www/gymunity.co.uk/public_html/migration2/wp-content/plugins/js_composer/js_composer.php on line 221
+[19-Jan-2026 16:46:17 UTC] PHP Fatal error:  Uncaught Error: Undefined constant "SBVCGMAP_PLUGIN_VERSION" in /home/customer/www/gymunity.co.uk/public_html/migration2/wp-content/plugins/modeltheme-framework/inc/sb-google-maps-vc-addon/sb-google-maps-vc-addon.php:3
+Stack trace:
+#0 /home/customer/www/gymunity.co.uk/public_html/migration2/wp-content/plugins/modeltheme-framework/modeltheme-framework.php(70): require_once()
+#1 /home/customer/www/gymunity.co.uk/public_html/migration2/wp-settings.php(560): include_once('/home/customer/...')
+#2 /usr/local/wp-cli/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(1374): require('/home/customer/...')
+#3 /usr/local/wp-cli/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(1293): WP_CLI\Runner->load_wordpress()
+#4 /usr/local/wp-cli/vendor/wp-cli/wp-cli/php/WP_CLI/Bootstrap/LaunchRunner.php(28): WP_CLI\Runner->start()
+#5 /usr/local/wp-cli/vendor/wp-cli/wp-cli/php/bootstrap.php(84): WP_CLI\Bootstrap\LaunchRunner->process(Object(WP_CLI\Bootstrap\BootstrapState))
+#6 /usr/local/wp-cli/vendor/wp-cli/wp-cli/php/wp-cli.php(35): WP_CLI\bootstrap()
+#7 /usr/local/wp-cli/wp-cli.php(13): include('/usr/local/wp-c...')
+#8 {main}
+  thrown in /home/customer/www/gymunity.co.uk/public_html/migration2/wp-content/plugins/modeltheme-framework/inc/sb-google-maps-vc-addon/sb-google-maps-vc-addon.php on line 3
+[19-Jan-2026 16:50:16 UTC] PHP Warning:  "continue" targeting switch is equivalent to "break". Did you mean to use "continue 2"? in /home/customer/www/gymunity.co.uk/public_html/migration2/wp-content/plugins/essential-grid/includes/item-skin.class.php on line 1422
+[19-Jan-2026 16:50:16 UTC] PHP Warning:  The magic method Vc_Manager::__wakeup() must have public visibility in /home/customer/www/gymunity.co.uk/public_html/migration2/wp-content/plugins/js_composer/js_composer.php on line 221
+[19-Jan-2026 16:50:16 UTC] PHP Fatal error:  Uncaught Error: Undefined constant "SBVCGMAP_PLUGIN_VERSION" in /home/customer/www/gymunity.co.uk/public_html/migration2/wp-content/plugins/modeltheme-framework/inc/sb-google-maps-vc-addon/sb-google-maps-vc-addon.php:3
+Stack trace:
+#0 /home/customer/www/gymunity.co.uk/public_html/migration2/wp-content/plugins/modeltheme-framework/modeltheme-framework.php(70): require_once()
+#1 /home/customer/www/gymunity.co.uk/public_html/migration2/wp-settings.php(560): include_once('/home/customer/...')
+#2 /home/customer/www/gymunity.co.uk/public_html/migration2/wp-config.php(103): require_once('/home/customer/...')
+#3 /home/customer/www/gymunity.co.uk/public_html/migration2/wp-load.php(50): require_once('/home/customer/...')
+#4 /home/customer/www/gymunity.co.uk/public_html/migration2/wp-blog-header.php(13): require_once('/home/customer/...')
+#5 /home/customer/www/gymunity.co.uk/public_html/migration2/index.php(17): require('/home/customer/...')
+#6 {main}
+  thrown in /home/customer/www/gymunity.co.uk/public_html/migration2/wp-content/plugins/modeltheme-framework/inc/sb-google-maps-vc-addon/sb-google-maps-vc-addon.php on line 3

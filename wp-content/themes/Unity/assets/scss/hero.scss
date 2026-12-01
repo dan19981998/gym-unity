@@ -1,0 +1,273 @@
+.hero-container {
+    position: relative;
+    width: 100%;
+    height: 95vh;
+    overflow: hidden;
+    margin-top: -100px;
+
+    @media (max-width: 1000px) {
+        height: 65vh;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 1;
+    }
+
+    .hero-wrapper {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+
+    .hero-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+        font-size: 16px;
+        max-width: 1200px;
+        margin: auto;
+
+        @media (max-width: 2000px) {
+            max-width: 900px;
+        }
+
+        @media (max-width: 1000px) {
+            padding: 0 20px;
+            max-width: 400px;
+            margin-top: 25px;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 550px;
+            background-image: url('/wp-content/themes/Unity/assets/images/Unity-Text.png');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            @media (max-width: 2000px) {
+                height: 370px;
+            }
+
+            @media (max-width: 768px) {
+                height: 160px;
+            }
+        }
+
+        .hero-title {
+            position: relative;
+            font-family: 'heading', sans-serif;
+            font-size: 35px;
+            margin-bottom: 0px;
+            text-transform: uppercase;
+            color: #fff;
+            margin-top: -40px;
+            margin-bottom: 10px;
+
+            @media (max-width: 2000px) {
+                font-size: 30px;
+                margin-top: -10px;
+            }
+
+            @media (max-width: 1000px) {
+                font-size: 20px;
+                margin-top: 0px;
+            }
+
+            &::after {
+                content: attr(data-text);
+                position: absolute;
+                inset: 0;
+                background: url('/wp-content/themes/Unity/assets/images/Noise-Overlay.png') repeat;
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                pointer-events: none;
+            }
+        }
+
+        .hero-subtitle {
+            font-family: 'body', sans-serif;
+            font-size: 22px;
+            margin-bottom: 40px;
+            margin-top: 0px;
+            text-transform: capitalize;
+
+            @media (max-width: 2000px) {
+                font-size: 18px;
+                margin-bottom: 40px;
+            }
+
+            @media (max-width: 1000px) {
+                font-size: 14px;
+                margin-top: 0px;
+                margin-bottom: 20px;
+            }
+        }
+
+        .hero-button {
+            display: inline-block;
+            padding: 20px 40px;
+            background-color: #004BA6;
+            color: #fff;
+            text-decoration: none;
+            font-family: 'heading', sans-serif;
+            font-size: 18px;
+            border-radius: 0px;
+            text-transform: uppercase;
+            animation: fadeInUp 1.2s ease both;
+            animation-delay: 0.5s;
+            transition: background-color 0.3s ease;
+
+            @media (max-width: 768px) {
+                padding: 16px 26px;
+                font-size: 16px;
+            }
+
+            &:hover {
+                background-color: #003580;
+            }
+        }
+
+        .outline {
+            display: none;
+        }
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+.membership-page,
+.about-page {
+    .hero-container {
+        height: 60vh;
+
+        .hero-content {
+            align-items: center;
+
+
+            .main-image {
+                display: none;
+            }
+
+            .hero-subtitle {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 160px;
+                margin-bottom: 25px;
+
+                @media (max-width: 2000px) {
+                    font-size: 100px;
+                }
+
+                @media (max-width: 1000px) {
+                    font-size: 60px;
+                    margin-bottom: 15px;
+                }
+
+                @media (max-width: 400px) {
+                    font-size: 40px;
+                }
+            }
+
+            .hero-button {
+                border: 1px solid #004BA6;
+            }
+
+            .hero-buttons .outline {
+                display: inline-block;
+            }
+        }
+    }
+}
+
+.about-page {
+    .hero-container {
+        height: 70vh !important;
+
+        @media (max-width: 2000px) {
+            height: 80vh !important;
+        }
+
+        @media (max-width: 1000px) {
+            height: 50vh !important;
+        }
+    }
+}
+
+.help-page .hero-container {
+    .hero-content {
+        justify-content: flex-end;
+        align-items: center;
+        padding-bottom: 60px;
+
+        @media (max-width: 1000px) {
+            padding-bottom: 40px;
+        }
+    }
+
+    .main-image,
+    .hero-subtitle,
+    .hero-buttons {
+        display: none;
+    }
+
+    .hero-title {
+        margin: 0;
+    }
+
+    .hero-pretitle {
+        font-family: 'heading', sans-serif;
+        font-size: 44px;
+        margin: 0 0 0px;
+        text-transform: none;
+        color: #fff;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+
+        @media (max-width: 2000px) {
+            font-size: 32px;
+        }
+
+        @media (max-width: 1000px) {
+            font-size: 18px;
+        }
+    }
+}

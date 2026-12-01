@@ -1,0 +1,80 @@
+.text-scroll span+span::before {
+    content: "";
+    display: inline-block;
+    width: 65px;
+    height: 65px;
+    margin: 0 60px;
+    background: url('/wp-content/themes/Unity/assets/images/text-scroll-logo.png') no-repeat center;
+    background-size: contain;
+    vertical-align: middle;
+
+    @media (max-width: 1000px) {
+        width: 40px;
+        height: 40px;
+        margin: 0 30px;
+    }
+}
+
+.hompage-text-scroll {
+    position: relative;
+    background-color: white;
+    height: 250px;
+    overflow: hidden;
+
+    @media (max-width: 1000px) {
+        height: 120px;
+    }
+
+    .scroll-text {
+        position: absolute;
+        top: 30%;
+        left: 0;
+        width: 100vw;
+        transform: translateY(-50%) translateX(-50%);
+        z-index: 2;
+        animation: scrollText 100s linear infinite;
+        white-space: nowrap;
+
+        @media (max-width: 1000px) {
+            animation: scrollText 50s linear infinite;
+        }
+
+        span {
+            font-size: 70px;
+            font-family: 'heading', sans-serif;
+            color: transparent;
+            -webkit-text-stroke: 2px #2f6fd6;
+            display: inline-flex;
+            align-items: center;
+
+            @media (max-width: 1000px) {
+                font-size: 30px;
+                display: unset;
+            }
+        }
+    }
+
+    .container {
+        max-width: 1800px;
+        height: 100%;
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        margin: auto;
+
+        @media (max-width: 2000px) {
+            margin: 0 120px;
+        }
+
+        @media (max-width: 1000px) {
+            margin: 0 20px;
+        }
+    }
+
+    .border-box {
+        width: 0px;
+        height: 100%;
+        background: #e9e9e9;
+    }
+}

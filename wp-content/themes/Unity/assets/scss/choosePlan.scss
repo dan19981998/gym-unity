@@ -1,0 +1,499 @@
+.membership-container {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    background-color: white;
+    max-width: 1800px;
+    border-left: 0px solid #e9e9e9;
+    border-right: 0px solid #e9e9e9;
+    margin: auto;
+
+    @media (max-width: 2000px) {
+        margin: 0 120px;
+    }
+
+    @media (max-width: 1000px) {
+        margin: 0 20px
+    }
+
+    .background-image {
+        height: 450px;
+        width: 100%;
+        background: url('/wp-content/themes/Unity/assets/images/dailypass.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        @media (max-width: 2000px) {
+            height: 400px;
+        }
+
+        .cta-content {
+            padding-left: 90px;
+            width: 50%;
+
+            @media (max-width: 2000px) {
+                width: 50%;
+            }
+
+            @media (max-width: 1000px) {
+                padding-left: 20px;
+                width: unset;
+                padding-right: 20px;
+            }
+        }
+
+        h3 {
+            position: relative;
+            font-size: 70px;
+            font-family: 'heading', sans-serif;
+            text-transform: uppercase;
+            color: white;
+            margin: 0 0 15px 0;
+
+            @media (max-width: 2000px) {
+                font-size: 54px;
+            }
+
+            @media (max-width: 1000px) {
+                line-height: 59px;
+            }
+
+            @media (max-width: 410px) {
+                font-size: 44px;
+            }
+
+            &::after {
+                content: attr(data-text);
+                position: absolute;
+                inset: 0;
+                background: url('/wp-content/themes/Unity/assets/images/Noise-Overlay.png') repeat;
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                pointer-events: none;
+            }
+        }
+
+        p {
+            font-size: 20px;
+            color: white;
+            font-family: 'body', sans-serif;
+            margin: 0;
+            width: 50%;
+            line-height: 33px;
+
+            @media (max-width: 2000px) {
+                font-size: 16px;
+                line-height: 28px;
+                width: 70%;
+            }
+
+            @media (max-width: 1000px) {
+                font-size: 14px;
+                line-height: 22px;
+                width: unset;
+            }
+        }
+    }
+}
+
+.membership-title-container {
+    display: flex;
+    flex-direction: row;
+    align-items: end;
+    width: 100%;
+    height: 180px;
+
+    @media (max-width: 2000px) {
+        height: 140px;
+    }
+
+    @media (max-width: 1000px) {
+        height: 100px;
+    }
+
+    .border-box {
+        width: 100%;
+        height: 100%;
+        border-left: 0px solid #e9e9e9;
+    }
+}
+
+.dailypassesboxes {
+    height: 230px;
+
+    @media (max-width: 2000px) {
+        height: 200px;
+    }
+
+    @media (max-width: 1000px) {
+        height: 115px;
+    }
+
+}
+
+.membership-title {
+    font-size: 28px;
+    margin: 0px;
+    color: #333;
+    font-family: 'heading', sans-serif;
+    text-transform: uppercase;
+    width: 100%;
+    margin-bottom: 35px;
+
+    @media (max-width: 2000px) {
+        font-size: 24px;
+    }
+
+    @media (max-width: 1000px) {
+        font-size: 20px;
+        margin-bottom: 25px;
+    }
+}
+
+.membership-wrapper {
+    display: flex;
+    width: 100%;
+    border: 0px solid #e9e9e9;
+
+    @media (max-width: 1000px) {
+        flex-direction: column;
+    }
+
+    .membership-card {
+        background-color: white;
+        padding: 30px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        justify-content: end;
+
+        @media (max-width: 1000px) {
+            width: unset;
+            padding: 20px;
+            padding-top: 35px;
+        }
+
+        .membership-tag {
+            background-color: #385374;
+            color: #fff;
+            font-size: 14px;
+            padding: 14px 18px;
+            margin-bottom: 30px;
+            font-family: body, sans-serif;
+            text-transform: uppercase;
+            margin-top: 0;
+
+            @media (max-width: 2000px) {
+                font-size: 12px;
+                padding: 10px 14px;
+                margin-bottom: 20px;
+            }
+        }
+
+        .membership-card-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: black;
+            font-family: heading, sans-serif;
+            text-transform: uppercase;
+            margin-top: 0px;
+
+            @media (max-width: 1000px) {
+                font-size: 20px;
+                margin-bottom: 8px;
+            }
+        }
+
+        .membership-card-price {
+            font-size: 16px;
+            color: black;
+            margin-bottom: 20px;
+            font-family: body, sans-serif;
+
+
+            @media(max-width: 2000px) {
+                margin-bottom: 15px;
+                margin-top: 0px;
+            }
+
+            span {
+                font-size: 28px;
+                color: #333;
+                font-family: body, sans-serif;
+                margin-right: 5px;
+                font-weight: bold;
+
+                @media (max-width: 2000px) {
+                    font-size: 24px;
+                }
+
+                @media (max-width: 1000px) {
+                    font-size: 20px;
+                }
+            }
+        }
+
+        .membership-card-features {
+            border-top: 1px solid #e9e9e9;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            color: #333;
+            font-family: 'body', sans-serif;
+            width: 100%;
+            padding-top: 25px;
+
+            @media (max-width: 1000px) {
+                padding-top: 17px;
+            }
+
+            div {
+                font-size: 18px;
+                margin-bottom: 25px;
+                font-weight: bold;
+                font-family: sans-serif;
+
+                @media (max-width: 2000px) {
+                    font-size: 14px;
+                }
+
+                @media (max-width: 1000px) {
+                    margin-bottom: 16px;
+                }
+
+                a {
+                    color: inherit;
+                    text-decoration: none;
+                }
+            }
+
+            li {
+                margin-bottom: 25px;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                font-size: 18px;
+
+                @media (max-width: 2000px) {
+                    font-size: 14px;
+                    margin-bottom: 18px;
+                }
+
+                @media (max-width: 1000px) {
+                    margin-bottom: 10px;
+                }
+
+                &::before {
+                    content: '✓';
+                    color: black;
+                    margin-right: 10px;
+                    font-weight: bold;
+                    font-size: 20px;
+
+                    @media (max-width: 2000px) {
+                        font-size: 16px;
+                    }
+                }
+            }
+        }
+
+        .membership-card-button {
+            width: 100%;
+            background-color: #004BA6;
+            text-align: center;
+            text-decoration: none;
+            padding: 17px 0;
+            margin-top: 10px;
+            color: white;
+            font-family: 'heading', sans-serif;
+            text-transform: uppercase;
+            font-size: 20px;
+
+            @media (max-width: 2000px) {
+                font-size: 16px;
+                padding: 12px 0;
+            }
+        }
+    }
+
+    .bluebk {
+        background: linear-gradient(to bottom, #01408B, #083164);
+
+        @media (max-width: 1000px) {
+            padding-top: 20px;
+        }
+
+        .membership-tag {
+            background-color: white;
+            color: #2f2f2f;
+        }
+
+        .membership-card-title {
+            color: white;
+        }
+
+        .membership-card-price {
+            color: white;
+
+            span {
+                color: white;
+            }
+        }
+
+        .membership-card-features {
+            color: white;
+
+            li {
+                &::before {
+                    color: white;
+                }
+            }
+        }
+
+        .membership-card-button {
+            background-color: white;
+            color: #083164;
+            text-transform: uppercase;
+            font-family: 'heading', sans-serif;
+
+            &:hover {
+                color: white;
+            }
+        }
+    }
+}
+
+
+.membership-card:nth-child(2) {
+    border-left: 0px solid #e9e9e9;
+}
+
+.membership-card:nth-child(3) {
+    border-left: 0px solid #e9e9e9;
+}
+
+@media (max-width: 1000px) {
+    .membership-card:nth-child(2) {
+        border-right: none;
+        border-left: none;
+        border-bottom: 0px solid #e9e9e9;
+    }
+}
+
+.dailypasses {
+    margin-top: 20px;
+
+    .membership-card ul div {
+        margin-bottom: 25px !important;
+
+        @media (max-width: 2000px) {
+            margin-bottom: 35px !important;
+        }
+
+        @media (max-width: 1000px) {
+            margin-bottom: 15px !important;
+            margin-top: 20px !important;
+        }
+
+        span {
+            text-decoration: underline;
+            cursor: pointer;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .dailypasses {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 0px;
+        padding: 0 0px;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        flex-direction: unset !important;
+    }
+
+    .dailypasses::-webkit-scrollbar {
+        display: none;
+    }
+
+    .dailypasses .membership-card {
+        flex: 0 0 78%;
+        scroll-snap-align: start;
+        padding-top: 20px;
+        border-right: 0px solid #e9e9e9 !important;
+    }
+}
+
+@media (max-width: 1000px) {
+
+    .membership-title-container .border-box,
+    .dailypasses .border-box {
+        width: unset;
+        border-left: unset;
+    }
+
+    .locations-border-box {
+        height: 50px;
+    }
+}
+
+.commit-type-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+    width: 100%;
+
+    img {
+        width: 100px;
+        height: auto;
+
+        @media (max-width: 2000px) {
+            width: 70px;
+            height: auto
+        }
+    }
+}
+
+[data-fade-in] {
+    opacity: 0;
+    transform: translateY(20px);
+    will-change: opacity, transform;
+}
+
+[data-fade-in].fade-in-active {
+    animation: fadeInUp 1s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+@media (max-width: 1000px) {
+    .dailypasses .membership-card[data-fade-in] {
+        opacity: 1;
+        transform: none;
+        will-change: auto;
+        animation: none;
+    }
+}
+
+
+.membership-page {
+    .background-image {
+        display: none;
+    }
+
+    .membership-container .dailypassesboxes {
+        display: none;
+    }
+
+    .membership-container .dailypasses {
+        margin-top: 0px;
+    }
+}

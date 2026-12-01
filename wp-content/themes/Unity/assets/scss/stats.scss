@@ -1,0 +1,77 @@
+.stats-container {
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    border-left: 0px solid #e9e9e9;
+    border-right: 0px solid #e9e9e9;
+
+    @media (max-width: 2000px) {
+        height: 250px;
+        margin: 0 120px;
+        width: unset;
+    }
+
+    @media (max-width: 1000px) {
+        height: 170px;
+        margin: 0 20px;
+    }
+
+    .stat {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+
+        .stat-value {
+            color: #004BA6;
+            font-size: 78px;
+            font-weight: 700;
+            line-height: 1;
+            font-family: 'heading', sans-serif;
+
+            @media (max-width: 2000px) {
+                font-size: 58px;
+            }
+
+            @media (max-width: 1000px) {
+                font-size: 32px;
+            }
+        }
+
+        .stat-label {
+            margin-top: 20px;
+            font-size: 20px;
+            color: black;
+            text-transform: uppercase;
+            font-family: 'body', sans-serif;
+            text-align: center;
+
+            @media (max-width: 2000px) {
+                font-size: 18px;
+            }
+
+            @media (max-width: 1000px) {
+                font-size: 14px;
+                margin-top: 15px;
+            }
+        }
+    }
+
+    .border-box {
+        width: 0px;
+        height: 100%;
+        background: #e9e9e9;
+    }
+}
+
+
+.membership-page {
+    .stats-container {
+        border-bottom: 0px solid #e9e9e9;
+    }
+}

@@ -1,0 +1,122 @@
+.social {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    max-width: 1800px;
+    margin: auto;
+
+    @media (max-width: 2000px) {
+        margin: 0 120px;
+        width: unset;
+    }
+
+    @media (max-width: 1000px) {
+        margin: 0 0px;
+        width: unset;
+    }
+}
+
+.social__container {
+    position: relative;
+    width: 100%;
+    max-width: 1800px;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    background: url('/wp-content/themes/Unity/assets/images/social-bk-image-mobile.jpg') no-repeat center / cover;
+    padding: 0 20px;
+
+    @media (max-width: 2000px) {
+        padding: 40px 20px;
+    }
+
+    @media (max-width: 1000px) {
+        align-items: start;
+        height: 55vh;
+    }
+
+    @media (min-width: 768px) {
+        background: url('/wp-content/themes/Unity/assets/images/social-bk-image.jpg') no-repeat center / cover;
+        padding: 0 120px;
+    }
+}
+
+.social__content {
+    max-width: 700px;
+    color: #fff;
+
+    @media (max-width: 1000px) {
+        margin-top: 50px;
+    }
+}
+
+.social__logo {
+    position: absolute;
+    top: 60px;
+    left: 120px;
+
+    @media (max-width: 767px) {
+        left: 20px;
+    }
+
+    img {
+        height: 40px;
+
+        @media (max-width: 2000px) {
+            height: 35px;
+        }
+
+        @media (max-width: 1000px) {
+            height: 30px;
+        }
+    }
+}
+
+.social__title {
+    font-size: 90px;
+    font-weight: 800;
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    font-family: 'heading', sans-serif;
+
+    @media (max-width: 2000px) {
+        font-size: 60px;
+    }
+
+    @media (max-width: 1000px) {
+        font-size: 45px;
+    }
+}
+
+.social__desc {
+    font-size: 18px;
+    line-height: 1.6;
+    opacity: 0.9;
+    margin-bottom: 30px;
+    max-width: 500px;
+    font-family: 'body', sans-serif;
+
+    @media (max-width: 2000px) {
+        font-size: 16px;
+    }
+}
+
+.social__btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid #fff;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    font-family: 'body', sans-serif;
+
+    &:hover {
+        background: #fff;
+        color: #0d3b82;
+    }
+}

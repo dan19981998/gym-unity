@@ -1,0 +1,231 @@
+.footer {
+    width: 100%;
+    background: #fbfbfb;
+    position: relative;
+    overflow: hidden;
+    margin-top: 120px;
+
+    @media (max-width: 1000px) {
+        margin-top: 0px;
+    }
+
+    &__container {
+        width: 100%;
+        max-width: 100%;
+        position: relative;
+        border: 1px solid #e5e5e5;
+        margin: auto;
+
+        @media (max-width: 2000px) {
+            margin: 0 0px;
+            width: unset;
+        }
+    }
+
+    &__top {
+        display: flex;
+        border-bottom: 1px solid #ddd;
+
+        @media (max-width: 1000px) {
+            flex-direction: column;
+            border-bottom: 0px solid #ddd;
+        }
+    }
+
+    &__contact {
+        background-color: #fbfbfb !important;
+        padding-left: 50px;
+        width: 100%;
+    }
+
+    &__col {
+        background-color: white;
+        padding-left: 50px;
+
+        @media (max-width: 1000px) {
+            padding: 0px 20px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+
+            li {
+                font-family: 'body';
+                font-size: 16px;
+                margin-bottom: 20px;
+                cursor: pointer;
+
+                a {
+                    color: inherit;
+                    text-decoration: none;
+                }
+
+                @media (max-width: 1000px) {
+                    font-size: 14px;
+                    margin-bottom: 12px;
+                }
+            }
+        }
+
+        &:first-child ul {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: repeat(5, auto);
+            grid-auto-flow: column;
+            column-gap: 0px;
+        }
+
+        .footer__contact-info {
+            margin-top: 35px;
+
+            @media (max-width: 1000px) {
+                margin-top: 25px;
+            }
+        }
+    }
+
+    &__heading {
+        font-family: 'heading', sans-serif;
+        font-size: 46px;
+        margin-bottom: 20px;
+        margin-top: 20px;
+
+        @media (max-width: 2000px) {
+            font-size: 40px;
+        }
+
+        @media (max-width: 1000px) {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+    }
+
+    &__text {
+        font-family: 'body', sans-serif;
+        font-size: 16px;
+        margin-bottom: 10px;
+
+        @media (max-width: 1000px) {
+            font-size: 14px;
+        }
+    }
+
+    &__locations {
+        margin-top: 50px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 50px;
+
+        @media (max-width: 1000px) {
+            margin-top: 20px;
+            gap: 5px;
+            margin-bottom: 25px;
+        }
+
+        a {
+            border: 1px solid #DEDEDE;
+            padding: 10px 15px;
+            font-size: 14px;
+            font-family: 'body';
+            text-decoration: none;
+            color: inherit;
+
+            @media (max-width: 1000px) {
+                padding: 5px 10px;
+                font-size: 12px;
+            }
+        }
+    }
+
+    &__bottom {
+        position: relative;
+        height: 200px;
+        display: flex;
+        align-items: center;
+    }
+
+    &__logo {
+        width: 100%;
+        height: 450px;
+
+        @media (max-width: 2000px) {
+            height: 350px;
+        }
+
+        @media (max-width: 1000px) {
+            height: 100px;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+    }
+}
+
+
+.footer-col-container {
+    width: 60%;
+    background-color: white;
+
+    @media (max-width: 1000px) {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+
+    .scrollingtext-wrapper {
+        background-color: #004BA6;
+        overflow: hidden;
+        width: 100%;
+    }
+
+    .scrollingtext {
+        display: flex;
+        white-space: nowrap;
+        animation: scrollText 20s linear infinite;
+
+        span {
+            color: white;
+            padding: 12px 10px;
+            font-family: 'body', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+
+            @media (max-width: 1000px) {
+                padding: 8px 5px;
+                font-size: 12px;
+            }
+        }
+    }
+}
+
+.footer-col-container .footer-col-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+
+    @media (max-width: 1000px) {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.footer__contact {
+    border-right: 1px solid #e5e5e5;
+
+    .footer__heading {
+        margin-top: 60px;
+
+        @media (max-width: 1000px) {
+            margin-top: 30px;
+        }
+    }
+}
+
+
+.manned-hours {
+    font-weight: bold;
+    margin-top: 35px;
+}

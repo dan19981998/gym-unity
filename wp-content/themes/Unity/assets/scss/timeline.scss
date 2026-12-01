@@ -1,0 +1,387 @@
+.timeline-section {
+    border-top: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f0f0f0;
+    background: #faf7f2 url('/wp-content/themes/Unity/assets/images/Paper-Timeline.png') center bottom / cover no-repeat;
+    overflow: hidden;
+    margin-bottom: 120px;
+
+    @media (max-width: 1000px) {
+        margin-bottom: 0px;
+    }
+
+    &__inner {
+        position: relative;
+        max-width: 1800px;
+        margin: 0 auto;
+    }
+
+    &__title {
+        position: relative;
+        margin: 0 0 112px;
+        text-align: center;
+
+        @media (max-width: 2000px) {
+            margin: 0 0 50px;
+        }
+
+        @media (max-width: 1000px) {
+            margin: 0 0 10px;
+        }
+
+        img {
+            display: block;
+            margin: 0 auto 60px;
+            width: 60vw;
+            height: auto;
+
+            @media (max-width: 1000px) {
+                width: 100vw;
+                margin: 0 auto 0px;
+            }
+        }
+    }
+
+    &__line {
+        position: absolute;
+        top: 400px;
+        bottom: 260px;
+        left: 50%;
+        width: 20px;
+        transform: translateX(-50%);
+        z-index: 1;
+
+        @media (max-width: 2000px) {
+            top: 300px;
+        }
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url('/wp-content/themes/Unity/assets/images/line.png') center top / 100% 100% no-repeat;
+        }
+
+        @media (max-width: 1000px) {
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            z-index: 0;
+        }
+    }
+
+    &__marker {
+        display: none;
+    }
+
+    &__toptext-wrap {
+        width: 50%;
+        display: flex;
+        margin-bottom: 20px;
+        justify-content: center;
+        margin-left: auto;
+
+        @media (max-width: 1000px) {
+            margin-bottom: -60px;
+        }
+    }
+
+    &__toptext {
+        display: block;
+        width: clamp(200px, 20vw, 300px);
+        height: auto;
+    }
+
+    &__events {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        margin-top: -50px;
+
+        @media (max-width: 2000px) {
+            margin-top: 0px;
+        }
+
+        @media (max-width: 1000px) {
+            margin-top: 0;
+            align-items: center;
+        }
+
+        article:last-child {
+            margin-top: -300px;
+            margin-bottom: 150px;
+
+            @media (max-width: 1000px) {
+                margin-top: -50px;
+                margin-bottom: 0px;
+            }
+
+            .timeline-section__footer {
+                padding-left: 150px;
+
+                @media (max-width: 1000px) {
+                    padding-left: 20px;
+                }
+            }
+        }
+    }
+
+    &__footer {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        margin-right: 90px;
+        padding-top: 40px;
+        padding-bottom: 60px;
+
+        &-img {
+            display: block;
+            width: 100%;
+            max-width: 550px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+    }
+}
+
+.timeline-card {
+    --branch-progress: 0;
+    --branch-reveal: 0%;
+    --note-progress: 0;
+    position: relative;
+    width: calc(50% - 86px);
+
+    @media (max-width: 1000px) {
+        width: 100%;
+    }
+
+    &--footer {
+        margin-top: -200px;
+
+        &::before {
+            display: none;
+        }
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 170px;
+        width: 130px;
+        height: 18px;
+        background: url('/wp-content/themes/Unity/assets/images/small-line.png') center / 100% 100% no-repeat;
+        will-change: clip-path;
+
+        @media (max-width: 2000px) {
+            width: 80px;
+            top: 150px;
+        }
+
+        @media (max-width: 1000px) {
+            display: none;
+        }
+    }
+
+    &--left {
+        align-self: flex-start;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        @media (max-width: 1000px) {
+            align-self: stretch;
+            margin-top: 0px;
+        }
+
+        .timeline-card__label,
+        .timeline-card__cluster {
+            width: fit-content;
+
+            @media (max-width: 2000px) {
+                margin-left: 90px;
+            }
+
+            @media (max-width: 1000px) {
+                margin-left: 0;
+            }
+        }
+
+        .timeline-card__label {
+            text-align: right;
+        }
+
+        &::before {
+            right: -86px;
+            clip-path: inset(0 0 0 calc(100% - var(--branch-reveal, 0%)));
+        }
+
+        .timeline-card__media {
+            transform: rotate(-5deg);
+        }
+
+        .timeline-card__note {
+            transform: rotateZ(3deg) translateY(calc((1.1 - var(--note-progress, 0)) * 16px));
+        }
+    }
+
+    &--right {
+        align-self: flex-end;
+        margin-top: -150px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        @media (max-width: 1000px) {
+            align-self: stretch;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        &::before {
+            left: -86px;
+            clip-path: inset(0 calc(100% - var(--branch-reveal, 0%)) 0 0);
+        }
+
+        .timeline-card__media {
+            transform: rotate(-4deg);
+        }
+
+        .timeline-card__note {
+            transform: rotateZ(4deg) translateY(calc((2.4 - var(--note-progress, 0)) * 16px));
+        }
+
+        @media(max-width: 2000px) {
+            .timeline-card__cluster {
+                margin-right: 90px;
+            }
+
+            @media (max-width: 1000px) {
+                .timeline-card__cluster {
+                    margin-right: 0;
+                }
+            }
+        }
+    }
+
+    &__cluster {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        perspective: 1800px;
+        width: fit-content;
+    }
+
+    &__media,
+    &__note {
+        position: relative;
+        box-shadow: 0 14px 29px rgb(0 0 0 / 57%);
+    }
+
+    &__media {
+        width: 300px;
+        height: 300px;
+        background: #ddd;
+        overflow: hidden;
+        flex-shrink: 0;
+        z-index: 1;
+
+        @media (max-width: 2000px) {
+            width: 250px;
+            height: 250px;
+        }
+
+        @media (max-width: 1000px) {
+            width: 220px;
+            height: 220px;
+            margin-left: 50px;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: saturate(0.78) contrast(0.92);
+        }
+    }
+
+    &__note {
+        width: 300px;
+        height: 300px;
+        margin-left: -10px;
+        background: #fff;
+        font-family: 'timeline', sans-serif;
+        color: #1b1b1b;
+        opacity: var(--note-progress, 0);
+        transform: rotateZ(4deg) translateY(calc((1.1 - var(--note-progress, 0)) * 16px));
+        will-change: opacity, transform;
+        z-index: 3;
+
+        @media (max-width: 2000px) {
+            width: 250px;
+            height: 250px;
+        }
+
+        @media (max-width: 1000px) {
+            width: 210px;
+            height: 210px;
+            right: 10%;
+            margin-top: 70px;
+        }
+
+        h3 {
+            margin: 0 0 10px;
+            text-align: center;
+            font-size: 36px;
+
+            @media (max-width: 2000px) {
+                font-size: 30px;
+            }
+
+            @media (max-width: 1000px) {
+                font-size: 22px;
+            }
+        }
+    }
+
+    &__note-date {
+        margin: 0;
+        padding: 12px 20px;
+        background: #efefef;
+        text-align: right;
+        font-size: 22px;
+
+        @media (max-width: 1000px) {
+            padding: 5px 20px;
+        }
+    }
+
+    .timecard-content {
+        padding: 7px;
+    }
+
+    &__description {
+        margin: 0;
+        text-align: center;
+        font-size: 30px;
+        line-height: 30px;
+
+        @media (max-width: 2000px) {
+            font-size: 22px;
+            line-height: 22px;
+        }
+
+        @media (max-width: 1000px) {
+            font-size: 20px;
+            line-height: 20px;
+        }
+    }
+}
+
+
+.about-page .timeline-section {
+    margin-bottom: 0px !important;
+}

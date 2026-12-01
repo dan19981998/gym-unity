@@ -1,0 +1,20 @@
+[25-Mar-2026 12:16:56 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function get_header() in /home/customer/www/staging5.gymunity.co.uk/public_html/wp-content/themes/Unity/index.php:1
+Stack trace:
+#0 {main}
+  thrown in /home/customer/www/staging5.gymunity.co.uk/public_html/wp-content/themes/Unity/index.php on line 1
+[25-Mar-2026 12:16:56 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function get_header() in /home/customer/www/staging5.gymunity.co.uk/public_html/wp-content/themes/Unity/index.php:1
+Stack trace:
+#0 {main}
+  thrown in /home/customer/www/staging5.gymunity.co.uk/public_html/wp-content/themes/Unity/index.php on line 1
+[25-Mar-2026 12:16:56 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function get_header() in /home/customer/www/staging5.gymunity.co.uk/public_html/wp-content/themes/Unity/index.php:1
+Stack trace:
+#0 {main}
+  thrown in /home/customer/www/staging5.gymunity.co.uk/public_html/wp-content/themes/Unity/index.php on line 1
+[04-Nov-2026 18:51:27 UTC] PHP Warning:  Constant COOKIE_DOMAIN already defined in /home/customer/www/gymunity.co.uk/public_html/wp-config.php on line 117
+[04-Nov-2026 18:51:27 UTC] PHP Warning:  Constant COOKIEPATH already defined in /home/customer/www/gymunity.co.uk/public_html/wp-config.php on line 118
+[04-Nov-2026 18:51:31 UTC] PHP Warning:  Constant COOKIE_DOMAIN already defined in /home/customer/www/gymunity.co.uk/public_html/wp-config.php on line 117
+[04-Nov-2026 18:51:31 UTC] PHP Warning:  Constant COOKIEPATH already defined in /home/customer/www/gymunity.co.uk/public_html/wp-config.php on line 118
+[05-Nov-2026 18:51:14 UTC] PHP Warning:  Constant COOKIE_DOMAIN already defined in /home/customer/www/gymunity.co.uk/public_html/wp-config.php on line 117
+[05-Nov-2026 18:51:14 UTC] PHP Warning:  Constant COOKIEPATH already defined in /home/customer/www/gymunity.co.uk/public_html/wp-config.php on line 118
+[13-Nov-2026 08:01:18 UTC] PHP Warning:  Constant COOKIE_DOMAIN already defined in /home/customer/www/gymunity.co.uk/public_html/wp-config.php on line 117
+[13-Nov-2026 08:01:18 UTC] PHP Warning:  Constant COOKIEPATH already defined in /home/customer/www/gymunity.co.uk/public_html/wp-config.php on line 118

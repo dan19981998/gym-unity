@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="//gymunity.co.uk/main-sitemap.xsl"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	<sitemap>
+		<loc>https://gymunity.co.uk/post-sitemap.xml</loc>
+		<lastmod>2026-11-09T13:37:02+00:00</lastmod>
+	</sitemap>
+	<sitemap>
+		<loc>https://gymunity.co.uk/page-sitemap.xml</loc>
+		<lastmod>2026-11-09T13:36:16+00:00</lastmod>
+	</sitemap>
+</sitemapindex>

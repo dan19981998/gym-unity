@@ -1,0 +1,166 @@
+.location-container {
+    position: relative;
+    height: 90vh;
+    width: 100%;
+
+    @media (max-width: 1000px) {
+        height: 50vh;
+    }
+
+    .location-logo {
+        position: absolute;
+        top: 120px;
+        left: 120px;
+        z-index: 5;
+        width: auto;
+        height: 45px;
+
+        @media (max-width: 2000px) {
+            top: 80px;
+            left: 80px;
+        }
+
+        @media (max-width: 1000px) {
+            height: 30px;
+            top: 20px;
+            left: 20px;
+        }
+    }
+
+    .location-tagline {
+        position: absolute;
+        bottom: 120px;
+        left: 120px;
+        z-index: 5;
+        color: #fff;
+        font-family: body, sans-serif;
+        font-size: 18px;
+        text-transform: uppercase;
+        margin: 0;
+
+        @media (max-width: 2000px) {
+            bottom: 80px;
+            left: 80px;
+        }
+
+        @media (max-width: 1000px) {
+            bottom: 20px;
+            left: 20px;
+            font-size: 12px;
+        }
+    }
+
+    .location-wrapper {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+
+        .bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: top;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            will-change: opacity;
+        }
+
+        .lichfield {
+            background-image: url('/wp-content/themes/Unity/assets/images/Lichfield.jpg');
+            opacity: 1;
+        }
+
+        .tamworth {
+            background-image: url('/wp-content/themes/Unity/assets/images/Tamworth.jpg');
+        }
+
+        .burton {
+            background-image: url('/wp-content/themes/Unity/assets/images/Burton.jpg');
+        }
+
+        .fradley {
+            background-image: url('/wp-content/themes/Unity/assets/images/Fradley.jpg');
+        }
+    }
+
+    .locations {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+
+        .loc {
+            font-family: heading, sans-serif;
+            text-transform: uppercase;
+            font-size: 120px;
+            margin: 0;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.4);
+            transition: color 0.3s ease;
+            line-height: 115px;
+            text-decoration: none;
+
+            @media (max-width: 2000px) {
+                font-size: 80px;
+                line-height: 85px;
+            }
+
+            @media (max-width: 1000px) {
+                font-size: 50px;
+                line-height: 50px;
+            }
+        }
+
+        .lichfield {
+            color: #fff;
+        }
+
+        .loc:hover {
+            color: #fff;
+        }
+    }
+
+    &:has(.tamworth:hover) .bg.tamworth {
+        opacity: 1;
+    }
+
+    &:has(.burton:hover) .bg.burton {
+        opacity: 1;
+    }
+
+    &:has(.fradley:hover) .bg.fradley {
+        opacity: 1;
+    }
+
+    &:has(.tamworth:hover),
+    &:has(.burton:hover),
+    &:has(.fradley:hover) {
+        .locations .lichfield {
+            color: rgba(255, 255, 255, 0.4);
+        }
+    }
+
+    &:not(:has(.loc:hover)) {
+        .locations {
+            .loc {
+                color: rgba(255, 255, 255, 0.4);
+            }
+
+            .lichfield {
+                color: #fff;
+            }
+        }
+    }
+}
+
+.location-tagline .highlight {
+    font-size: 44px;
+
+    @media (max-width:1000px) {
+        font-size: 36px;
+    }
+}
