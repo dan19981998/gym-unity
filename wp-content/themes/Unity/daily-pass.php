@@ -18,7 +18,7 @@ if ($dp_site !== '') {
     $dp_back_url = add_query_arg('site', $dp_site, $dp_back_url);
 }
 
-// Prepare image sources for Monster drink popup (base64 inline ensures images render instantly with no 404s)
+// Prepare image sources for drink popup (base64 inline ensures images render instantly with no 404s)
 $dp_ultra_path = __DIR__ . '/ultra.png';
 if (!file_exists($dp_ultra_path)) $dp_ultra_path = __DIR__ . '/assets/images/ultra.png';
 $dp_ultra_src = file_exists($dp_ultra_path) ? 'data:image/png;base64,' . base64_encode(file_get_contents($dp_ultra_path)) : (function_exists('get_template_directory_uri') ? esc_url(get_template_directory_uri() . '/assets/images/ultra.png') : '');
@@ -27,9 +27,18 @@ $dp_rosa_path = __DIR__ . '/rosa.png';
 if (!file_exists($dp_rosa_path)) $dp_rosa_path = __DIR__ . '/assets/images/rosa.png';
 $dp_rosa_src = file_exists($dp_rosa_path) ? 'data:image/png;base64,' . base64_encode(file_get_contents($dp_rosa_path)) : (function_exists('get_template_directory_uri') ? esc_url(get_template_directory_uri() . '/assets/images/rosa.png') : '');
 
-$dp_water_path = __DIR__ . '/water.png';
+$dp_water_path = __DIR__ . '/water.webp';
+if (!file_exists($dp_water_path)) $dp_water_path = __DIR__ . '/assets/images/water.webp';
+if (!file_exists($dp_water_path)) $dp_water_path = __DIR__ . '/water.png';
 if (!file_exists($dp_water_path)) $dp_water_path = __DIR__ . '/assets/images/water.png';
-$dp_water_src = file_exists($dp_water_path) ? 'data:image/png;base64,' . base64_encode(file_get_contents($dp_water_path)) : '';
+
+$dp_water_src = '';
+if (file_exists($dp_water_path)) {
+    $dp_water_mime = (pathinfo($dp_water_path, PATHINFO_EXTENSION) === 'webp') ? 'image/webp' : 'image/png';
+    $dp_water_src = 'data:' . $dp_water_mime . ';base64,' . base64_encode(file_get_contents($dp_water_path));
+} elseif (function_exists('get_template_directory_uri')) {
+    $dp_water_src = esc_url(get_template_directory_uri() . '/assets/images/water.webp');
+}
 ?>
 <!DOCTYPE html>
 <html>
@@ -2000,9 +2009,9 @@ font-family: heading, sans-serif;
         0 24px 60px rgba(0, 0, 0, 0.55),
         inset 0 1px 0 rgba(255, 255, 255, 0.22),
         inset 0 -1px 0 rgba(0, 0, 0, 0.3);
-    max-width: 680px;
-    width: 100%;
-    padding: 30px 24px 22px;
+    max-width: 780px;
+    width: 95%;
+    padding: 32px 28px 24px;
     box-sizing: border-box;
     text-align: center;
     border-radius: 0;
@@ -2046,26 +2055,26 @@ font-family: heading, sans-serif;
 }
 .drink-popup__heading {
     font-family: heading, sans-serif;
-    font-size: 20px;
+    font-size: 22px;
     font-weight: bold;
     text-transform: uppercase;
     color: #fff;
-    margin: 0 0 8px;
-    line-height: 26px;
+    margin: 0 0 6px;
+    line-height: 28px;
     letter-spacing: 0.5px;
 }
 .drink-popup__sub {
     font-family: body, sans-serif;
-    font-size: 12px;
+    font-size: 13px;
     color: rgba(255, 255, 255, 0.7);
-    margin: 0 0 20px;
+    margin: 0 0 22px;
     line-height: 18px;
 }
 .drink-popup__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-    margin-bottom: 8px;
+    gap: 16px;
+    margin-bottom: 4px;
 }
 .drink-popup__card {
     background: rgba(255, 255, 255, 0.06);
@@ -2073,7 +2082,7 @@ font-family: heading, sans-serif;
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.16);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    padding: 16px 14px 14px;
+    padding: 18px 12px 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -2105,17 +2114,17 @@ font-family: heading, sans-serif;
     margin-bottom: 8px;
 }
 .drink-popup__image-wrap {
-    height: 165px;
+    height: 155px;
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.06) 0%, transparent 70%);
 }
 .drink-popup__can-img {
-    height: 160px;
-    max-height: 160px;
+    height: 148px;
+    max-height: 148px;
     max-width: 100%;
     width: auto;
     object-fit: contain;
@@ -2133,22 +2142,36 @@ font-family: heading, sans-serif;
     color: #fff;
     margin: 0 0 3px;
     letter-spacing: 0.5px;
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 }
 .drink-popup__drink-desc {
     font-family: body, sans-serif;
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.65);
     margin: 0 0 12px;
 }
 .drink-popup__select-btn {
     background: #ffffff;
     color: #000000;
     border: none;
-    padding: 12px 16px;
+    padding: 11px 8px;
     font-family: heading, sans-serif;
-    font-size: 13px;
+    font-size: 11.5px;
     font-weight: 900;
     text-transform: uppercase;
+    cursor: pointer;
+    width: 100%;
+    letter-spacing: 0.5px;
+    border-radius: 0;
+    white-space: nowrap;
+    box-sizing: border-box;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    pointer-events: none; /* card handles click */
+}
     cursor: pointer;
     width: 100%;
     letter-spacing: 0.8px;
