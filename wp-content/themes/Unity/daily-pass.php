@@ -297,15 +297,31 @@ $dp_rosa_src = file_exists($dp_rosa_path) ? 'data:image/png;base64,' . base64_en
       </div>
 
       <div class="daily-pass-page__thank-you" id="freeTrialThankYou" style="display:none;">
-        <p>Thank you, enjoy your session.</p>
-        <div class="daily-pass-page__drink-notification" id="drinkNotification" style="display:none;">
-          <span class="daily-pass-page__drink-icon">⚡</span>
-          <div class="daily-pass-page__drink-content">
-            <p class="daily-pass-page__drink-badge">Drink Added</p>
-            <p class="daily-pass-page__drink-text">Show this screen at reception to collect your ice-cold <strong id="drinkNotificationName">Monster Ultra</strong>!</p>
+        <div class="daily-pass-page__thank-you-badge">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h2 class="daily-pass-page__thank-you-title">You're All Set!</h2>
+        <p class="daily-pass-page__thank-you-subtitle">Day Pass Confirmed • Welcome to Gym Unity</p>
+
+        <div class="daily-pass-page__redemption-card" id="drinkNotification" style="display:none;">
+          <div class="daily-pass-page__redemption-img-wrap">
+            <img id="drinkNotificationImg" src="" alt="Selected Monster Drink" class="daily-pass-page__redemption-img">
+          </div>
+          <div class="daily-pass-page__redemption-details">
+            <span class="daily-pass-page__redemption-pill">Collect At Reception</span>
+            <h3 class="daily-pass-page__redemption-name" id="drinkNotificationName">Monster Ultra</h3>
+            <p class="daily-pass-page__redemption-desc" id="drinkNotificationDesc">Zero Sugar • 500ml</p>
+            <div class="daily-pass-page__redemption-hint">
+              <span>Show this screen to reception staff to collect your drink.</span>
+            </div>
           </div>
         </div>
-        <button type="button" class="daily-pass-page__learn-more" id="backToFormBtn">Back</button>
+
+        <p class="daily-pass-page__no-drink-note" id="noDrinkNote" style="display:none;">Head into the gym and enjoy your session. Please ask reception if you need any assistance.</p>
+
+        <button type="button" class="daily-pass-page__learn-more" id="backToFormBtn">Done</button>
       </div>
     </div>
   </div>
@@ -871,11 +887,29 @@ $dp_rosa_src = file_exists($dp_rosa_path) ? 'data:image/png;base64,' . base64_en
                 // Show selected drink collection notification if a drink was chosen
                 var drinkNotice = document.getElementById("drinkNotification");
                 var drinkNameEl = document.getElementById("drinkNotificationName");
+                var drinkImgEl = document.getElementById("drinkNotificationImg");
+                var drinkDescEl = document.getElementById("drinkNotificationDesc");
+                var noDrinkNote = document.getElementById("noDrinkNote");
+
+                var DRINK_IMAGES = {
+                    "Monster Ultra": "<?php echo $dp_ultra_src; ?>",
+                    "Monster Ultra Rosa": "<?php echo $dp_rosa_src; ?>"
+                };
+
                 if (selectedDrink && drinkNotice && drinkNameEl) {
                     drinkNameEl.textContent = selectedDrink;
+                    if (drinkImgEl && DRINK_IMAGES[selectedDrink]) {
+                        drinkImgEl.src = DRINK_IMAGES[selectedDrink];
+                        drinkImgEl.alt = selectedDrink;
+                    }
+                    if (drinkDescEl) {
+                        drinkDescEl.textContent = selectedDrink.indexOf("Rosa") !== -1 ? "Zero Sugar • Berry Blend • 500ml" : "Zero Sugar • Crisp Citrus • 500ml";
+                    }
                     drinkNotice.style.display = "flex";
-                } else if (drinkNotice) {
-                    drinkNotice.style.display = "none";
+                    if (noDrinkNote) noDrinkNote.style.display = "none";
+                } else {
+                    if (drinkNotice) drinkNotice.style.display = "none";
+                    if (noDrinkNote) noDrinkNote.style.display = "block";
                 }
 
                 thankYou.style.display = "block";
@@ -959,11 +993,9 @@ $dp_rosa_src = file_exists($dp_rosa_path) ? 'data:image/png;base64,' . base64_en
                 }, 400);
             }
 
-            var autoBack = setTimeout(resetForm, 5000);
             var _backBtn = document.getElementById("backToFormBtn");
             if (_backBtn) {
                 _backBtn.addEventListener("click", function() {
-                    clearTimeout(autoBack);
                     window.location.href = "<?php echo esc_url($dp_back_url); ?>";
                 });
             }
@@ -1632,25 +1664,55 @@ font-family: heading, sans-serif;
 .daily-pass-page__thank-you {
     display: none;
     text-align: center;
+    padding: 10px 0;
 }
 .daily-pass-page__thank-you.is-visible {
     display: block;
 }
-.daily-pass-page__thank-you p {
-    font-family: body, sans-serif;
-    font-size: 18px;
+.daily-pass-page__thank-you-badge {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 14px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.daily-pass-page__thank-you-title {
+    font-family: heading, sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+    text-transform: uppercase;
     color: #fff;
+    margin: 0 0 6px;
+    letter-spacing: 0.5px;
+}
+.daily-pass-page__thank-you-subtitle {
+    font-family: body, sans-serif;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
     margin: 0 0 20px;
 }
 .daily-pass-page__learn-more {
     display: inline-block;
     background: #004BA6;
     color: #fff;
-    padding: 14px 30px;
+    padding: 14px 34px;
     font-family: heading, sans-serif;
     font-size: 14px;
+    font-weight: bold;
     text-transform: uppercase;
     text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.daily-pass-page__learn-more:hover {
+    background: #003a80;
 }
 .daily-pass-page + footer {
     margin-top: 0;
@@ -2060,50 +2122,86 @@ font-family: heading, sans-serif;
     color: rgba(255, 255, 255, 0.8);
 }
 
-/* Thank you screen drink badge */
-.daily-pass-page__drink-notification {
+/* Thank you screen drink redemption card */
+.daily-pass-page__redemption-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    padding: 16px 20px;
+    margin: 0 auto 22px;
+    max-width: 480px;
+    box-sizing: border-box;
+    text-align: left;
+}
+.daily-pass-page__redemption-img-wrap {
+    width: 65px;
+    height: 125px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 14px;
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
-    padding: 14px 22px;
-    margin: 0 auto 24px;
-    max-width: 460px;
-    border-radius: 0;
-    box-sizing: border-box;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
 }
-.daily-pass-page__drink-icon {
-    font-size: 26px;
-    flex-shrink: 0;
+.daily-pass-page__redemption-img {
+    height: 120px;
+    max-height: 120px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
 }
-.daily-pass-page__drink-content {
-    text-align: left;
+.daily-pass-page__redemption-details {
+    flex: 1;
+    min-width: 0;
 }
-.daily-pass-page__drink-badge {
+.daily-pass-page__redemption-pill {
+    display: inline-block;
     font-family: heading, sans-serif;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: bold;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.7);
-    margin: 0 0 2px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 3px 8px;
+    margin-bottom: 6px;
 }
-.daily-pass-page__drink-text {
+.daily-pass-page__redemption-name {
+    font-family: heading, sans-serif;
+    font-size: 17px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #fff;
+    margin: 0 0 2px;
+    letter-spacing: 0.5px;
+}
+.daily-pass-page__redemption-desc {
+    font-family: body, sans-serif;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.65);
+    margin: 0 0 10px;
+}
+.daily-pass-page__redemption-hint {
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 2px solid #fff;
+    padding: 6px 10px;
+    font-family: body, sans-serif;
+    font-size: 11px;
+    line-height: 15px;
+    color: rgba(255, 255, 255, 0.9);
+}
+.daily-pass-page__no-drink-note {
     font-family: body, sans-serif;
     font-size: 14px;
-    color: #fff;
-    margin: 0;
-    line-height: 20px;
-}
-.daily-pass-page__drink-text strong {
-    color: #fff;
-    text-decoration: underline;
-    font-weight: bold;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0 auto 24px;
+    max-width: 420px;
+    line-height: 22px;
 }
 
 /*  2000px */
@@ -2206,6 +2304,21 @@ font-family: heading, sans-serif;
     .drink-popup__select-btn {
         padding: 9px 8px;
         font-size: 11px;
+    }
+    .daily-pass-page__redemption-card {
+        padding: 14px 14px;
+        gap: 12px;
+    }
+    .daily-pass-page__redemption-img-wrap {
+        width: 50px;
+        height: 100px;
+    }
+    .daily-pass-page__redemption-img {
+        height: 95px;
+        max-height: 95px;
+    }
+    .daily-pass-page__redemption-name {
+        font-size: 15px;
     }
 }
 /* Custom Keyboard */
