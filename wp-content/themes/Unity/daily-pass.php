@@ -1865,9 +1865,9 @@ font-family: heading, sans-serif;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.45);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     opacity: 0;
     transition: opacity 0.4s ease;
 }
@@ -1877,9 +1877,14 @@ font-family: heading, sans-serif;
 .drink-popup__modal {
     position: relative;
     z-index: 2;
-    background: rgba(16, 16, 18, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    background: rgba(18, 20, 24, 0.65);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.3);
     max-width: 540px;
     width: 100%;
     padding: 30px 26px 22px;
@@ -1948,8 +1953,11 @@ font-family: heading, sans-serif;
     margin-bottom: 18px;
 }
 .drink-popup__card {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     padding: 16px 14px 14px;
     display: flex;
     flex-direction: column;
@@ -1960,10 +1968,12 @@ font-family: heading, sans-serif;
 }
 .drink-popup__card:hover,
 .drink-popup__card:focus {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.45);
     transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
     outline: none;
 }
 .drink-popup__badge {
@@ -1973,9 +1983,9 @@ font-family: heading, sans-serif;
     font-weight: bold;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.85);
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     padding: 3px 8px;
     margin-bottom: 8px;
 }
@@ -2056,8 +2066,11 @@ font-family: heading, sans-serif;
     align-items: center;
     justify-content: center;
     gap: 14px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
     padding: 14px 22px;
     margin: 0 auto 24px;
     max-width: 460px;
