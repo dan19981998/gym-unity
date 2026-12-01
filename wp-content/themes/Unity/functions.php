@@ -110,3 +110,20 @@ add_action('wp_ajax_free_trial_submit', 'unity_handle_free_trial');
 add_action('wp_ajax_nopriv_free_trial_submit', 'unity_handle_free_trial');
 
 add_action( 'wp_enqueue_scripts', 'theme_scripts' );
+
+// Include OTC sales database helper & register WP Admin dashboard
+require_once __DIR__ . '/otc-sales-db.php';
+
+function unity_register_otc_sales_menu() {
+    add_menu_page(
+        'OTC Sales',
+        'OTC Sales',
+        'manage_options',
+        'unity-otc-sales',
+        'unity_render_otc_dashboard_html',
+        'dashicons-cart',
+        28
+    );
+}
+add_action('admin_menu', 'unity_register_otc_sales_menu');
+add_action('admin_init', 'unity_create_otc_sales_table');

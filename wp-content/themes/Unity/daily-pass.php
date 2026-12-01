@@ -26,6 +26,10 @@ $dp_ultra_src = file_exists($dp_ultra_path) ? 'data:image/png;base64,' . base64_
 $dp_rosa_path = __DIR__ . '/rosa.png';
 if (!file_exists($dp_rosa_path)) $dp_rosa_path = __DIR__ . '/assets/images/rosa.png';
 $dp_rosa_src = file_exists($dp_rosa_path) ? 'data:image/png;base64,' . base64_encode(file_get_contents($dp_rosa_path)) : (function_exists('get_template_directory_uri') ? esc_url(get_template_directory_uri() . '/assets/images/rosa.png') : '');
+
+$dp_water_path = __DIR__ . '/water.png';
+if (!file_exists($dp_water_path)) $dp_water_path = __DIR__ . '/assets/images/water.png';
+$dp_water_src = file_exists($dp_water_path) ? 'data:image/png;base64,' . base64_encode(file_get_contents($dp_water_path)) : '';
 ?>
 <!DOCTYPE html>
 <html>
@@ -110,7 +114,7 @@ $dp_rosa_src = file_exists($dp_rosa_path) ? 'data:image/png;base64,' . base64_en
               <div class="custom-select__option" data-value="Burton">Burton</div>
             </div>
           </div>
-          <input type="hidden" id="site" value="">
+          <input type="hidden" id="site" value="<?php echo esc_attr($dp_site); ?>">
         </div>
 
         <label class="daily-pass-page__checkbox">
@@ -355,9 +359,43 @@ $dp_rosa_src = file_exists($dp_rosa_path) ? 'data:image/png;base64,' . base64_en
         <p class="drink-popup__drink-desc">Berry Blend • 500ml</p>
         <button type="button" class="drink-popup__select-btn">+ Add To Workout</button>
       </div>
-    </div>
 
-    <button type="button" class="drink-popup__skip" id="drinkPopupSkip">No thanks, I'll train without a drink</button>
+      <div class="drink-popup__card" data-drink="Still Spring Water" role="button" tabindex="0">
+        <span class="drink-popup__badge">Chilled Hydration</span>
+        <div class="drink-popup__image-wrap">
+          <?php if (!empty($dp_water_src)): ?>
+            <img src="<?php echo $dp_water_src; ?>" alt="Still Spring Water" class="drink-popup__can-img">
+          <?php else: ?>
+            <svg class="drink-popup__can-svg" viewBox="0 0 74 146" width="62" height="142" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Still Spring Water">
+              <defs>
+                <linearGradient id="waterBottleGrad" x1="0" y1="0" x2="74" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#b8ddf8" stop-opacity="0.6"/>
+                  <stop offset="25%" stop-color="#eaf5ff" stop-opacity="0.85"/>
+                  <stop offset="60%" stop-color="#cde8fc" stop-opacity="0.7"/>
+                  <stop offset="85%" stop-color="#eaf5ff" stop-opacity="0.8"/>
+                  <stop offset="100%" stop-color="#9fccee" stop-opacity="0.65"/>
+                </linearGradient>
+                <linearGradient id="waterCapGrad" x1="0" y1="0" x2="0" y2="20" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0066d6"/>
+                  <stop offset="100%" stop-color="#003d8a"/>
+                </linearGradient>
+              </defs>
+              <rect x="29" y="4" width="16" height="10" rx="2" fill="url(#waterCapGrad)"/>
+              <rect x="27" y="14" width="20" height="3" rx="1" fill="#004BA6"/>
+              <path d="M28 17H46L52 30V136C52 140 46 142 37 142C28 142 22 140 22 136V30L28 17Z" fill="url(#waterBottleGrad)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+              <path d="M22 65C30 63 44 63 52 65M22 75C30 73 44 73 52 75M22 85C30 83 44 83 52 85" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+              <rect x="22" y="92" width="30" height="28" fill="#004BA6" opacity="0.9"/>
+              <text x="37" y="104" font-family="sans-serif" font-weight="900" font-size="5" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">SPRING</text>
+              <text x="37" y="113" font-family="sans-serif" font-weight="700" font-size="4" fill="#aadcff" text-anchor="middle" letter-spacing="0.8">WATER</text>
+              <path d="M25 32H28V134H25V32Z" fill="#ffffff" opacity="0.5"/>
+            </svg>
+          <?php endif; ?>
+        </div>
+        <h3 class="drink-popup__drink-title">Still Spring Water</h3>
+        <p class="drink-popup__drink-desc">Chilled • 500ml</p>
+        <button type="button" class="drink-popup__select-btn">+ Add To Workout</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -740,7 +778,12 @@ $dp_rosa_src = file_exists($dp_rosa_path) ? 'data:image/png;base64,' . base64_en
             var phoneVal = document.getElementById("phone").value.trim();
             var marketingChecked = document.getElementById("marketing").checked;
 
-            var siteVal = document.getElementById("site").value;
+            var siteEl = document.getElementById("site");
+            var siteVal = siteEl ? siteEl.value.trim() : "";
+            if (!siteVal) {
+                var urlParams = new URLSearchParams(window.location.search);
+                siteVal = urlParams.get('site') || urlParams.get('=site') || '';
+            }
             var visitDateVal = document.getElementById("visitDate").value;
             var dobVal = document.getElementById("dob").value;
             var hearAboutVal = document.getElementById("hearAbout").value;
@@ -893,7 +936,8 @@ $dp_rosa_src = file_exists($dp_rosa_path) ? 'data:image/png;base64,' . base64_en
 
                 var DRINK_IMAGES = {
                     "Monster Ultra": "<?php echo $dp_ultra_src; ?>",
-                    "Monster Ultra Rosa": "<?php echo $dp_rosa_src; ?>"
+                    "Monster Ultra Rosa": "<?php echo $dp_rosa_src; ?>",
+                    "Still Spring Water": "<?php echo $dp_water_src; ?>"
                 };
 
                 if (selectedDrink && drinkNotice && drinkNameEl) {
@@ -901,9 +945,18 @@ $dp_rosa_src = file_exists($dp_rosa_path) ? 'data:image/png;base64,' . base64_en
                     if (drinkImgEl && DRINK_IMAGES[selectedDrink]) {
                         drinkImgEl.src = DRINK_IMAGES[selectedDrink];
                         drinkImgEl.alt = selectedDrink;
+                        drinkImgEl.style.display = "block";
+                    } else if (drinkImgEl) {
+                        drinkImgEl.style.display = "none";
                     }
                     if (drinkDescEl) {
-                        drinkDescEl.textContent = selectedDrink.indexOf("Rosa") !== -1 ? "Zero Sugar • Berry Blend • 500ml" : "Zero Sugar • Crisp Citrus • 500ml";
+                        if (selectedDrink.indexOf("Rosa") !== -1) {
+                            drinkDescEl.textContent = "Zero Sugar • Berry Blend • 500ml";
+                        } else if (selectedDrink.indexOf("Water") !== -1) {
+                            drinkDescEl.textContent = "Still Spring Water • Chilled • 500ml";
+                        } else {
+                            drinkDescEl.textContent = "Zero Sugar • Crisp Citrus • 500ml";
+                        }
                     }
                     drinkNotice.style.display = "flex";
                     if (noDrinkNote) noDrinkNote.style.display = "none";
@@ -1947,9 +2000,9 @@ font-family: heading, sans-serif;
         0 24px 60px rgba(0, 0, 0, 0.55),
         inset 0 1px 0 rgba(255, 255, 255, 0.22),
         inset 0 -1px 0 rgba(0, 0, 0, 0.3);
-    max-width: 540px;
+    max-width: 680px;
     width: 100%;
-    padding: 30px 26px 22px;
+    padding: 30px 24px 22px;
     box-sizing: border-box;
     text-align: center;
     border-radius: 0;
@@ -2010,9 +2063,9 @@ font-family: heading, sans-serif;
 }
 .drink-popup__grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 18px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 8px;
 }
 .drink-popup__card {
     background: rgba(255, 255, 255, 0.06);
@@ -2282,27 +2335,38 @@ font-family: heading, sans-serif;
     }
     .drink-popup__modal {
         padding: 24px 16px 18px;
+        max-height: 90vh;
+        overflow-y: auto;
     }
     .drink-popup__heading {
         font-size: 18px;
         line-height: 22px;
     }
     .drink-popup__grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .drink-popup__card {
+        flex-direction: row;
+        gap: 14px;
+        padding: 12px 14px;
+        text-align: left;
     }
     .drink-popup__image-wrap {
-        height: 125px;
+        width: 50px;
+        height: 95px;
+        margin-bottom: 0;
+        flex-shrink: 0;
     }
     .drink-popup__can-img {
-        height: 120px;
-        max-height: 120px;
+        height: 90px;
+        max-height: 90px;
     }
     .drink-popup__drink-title {
-        font-size: 12px;
+        font-size: 13px;
     }
     .drink-popup__select-btn {
-        padding: 9px 8px;
+        padding: 8px 12px;
         font-size: 11px;
     }
     .daily-pass-page__redemption-card {

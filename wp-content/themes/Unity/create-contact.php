@@ -16,6 +16,8 @@ if (!defined('GU_CRM_API_TOKEN')) {
     if (file_exists($wpLoad)) require_once $wpLoad;
 }
 
+require_once __DIR__ . '/otc-sales-db.php';
+
 $input = json_decode(file_get_contents("php://input"), true);
 
 $logFile = __DIR__ . '/submission-log.txt';
@@ -263,6 +265,19 @@ foreach ($handles as $h) {
     curl_close($ch);
 }
 curl_multi_close($mh);
+
+// Record OTC drink sale if selected
+if (!empty($input['drink'])) {
+    unity_record_otc_sale([
+        'site'          => $input['site'] ?? '',
+        'drink'         => $input['drink'] ?? '',
+        'customer_name' => $input['firstName'] ?? '',
+        'email'         => $input['email'] ?? '',
+        'phone'         => $input['phone'] ?? '',
+        'visit_date'    => $input['visitDate'] ?? '',
+    ]);
+    file_put_contents($logFile, "[$logTime] OTC Sale recorded: {$input['drink']} for site {$input['site']}\n", FILE_APPEND);
+}
 
 // Return success with contact data
 file_put_contents($logFile, "[$logTime] SUCCESS - contactId: $contactId\n", FILE_APPEND);
