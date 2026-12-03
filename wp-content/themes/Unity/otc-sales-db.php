@@ -271,29 +271,17 @@ function unity_export_otc_sales_csv() {
  * Render the OTC Sales Dashboard HTML (used by both WP-Admin and standalone otc-sales.php)
  */
 function unity_render_otc_dashboard_html($is_standalone = false) {
-    if (isset($_GET['export']) && $_GET['export'] === 'csv') {
-        unity_export_otc_sales_csv();
-    }
-
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (isset($_POST['otc_action']) && $_POST['otc_action'] === 'clear_all') {
             unity_clear_all_otc_sales();
-            $redirect = remove_query_arg(['export', 'deleted', 'cleared']);
+            $redirect = remove_query_arg(['cleared']);
             echo '<script>window.location.href = "' . esc_url(add_query_arg('cleared', '1', $redirect)) . '";</script>';
             echo '<meta http-equiv="refresh" content="0;url=' . esc_url(add_query_arg('cleared', '1', $redirect)) . '">';
-            exit;
-        }
-        if (isset($_POST['otc_action']) && $_POST['otc_action'] === 'delete_one' && !empty($_POST['sale_id'])) {
-            unity_delete_otc_sale($_POST['sale_id']);
-            $redirect = remove_query_arg(['export', 'deleted', 'cleared']);
-            echo '<script>window.location.href = "' . esc_url(add_query_arg('deleted', '1', $redirect)) . '";</script>';
-            echo '<meta http-equiv="refresh" content="0;url=' . esc_url(add_query_arg('deleted', '1', $redirect)) . '">';
             exit;
         }
     }
 
     $summary = unity_get_otc_summary();
-    $sales = unity_get_otc_sales();
     $total = $summary['total'];
     $bySite = $summary['by_site'];
     $byDrink = $summary['by_drink'];
@@ -303,7 +291,7 @@ function unity_render_otc_dashboard_html($is_standalone = false) {
             .unity-otc-wrap {
                 font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
                 color: #2c3338;
-                max-width: 1200px;
+                max-width: 1100px;
                 margin: <?php echo $is_standalone ? '40px auto' : '20px 20px 40px 0'; ?>;
                 padding: <?php echo $is_standalone ? '0 20px' : '0'; ?>;
             }
@@ -357,13 +345,6 @@ function unity_render_otc_dashboard_html($is_standalone = false) {
                 background: #00387b;
                 color: #fff;
             }
-            .unity-otc-btn--secondary {
-                background: rgba(255,255,255,0.15);
-                border: 1px solid rgba(255,255,255,0.25);
-            }
-            .unity-otc-btn--secondary:hover {
-                background: rgba(255,255,255,0.25);
-            }
             .unity-otc-btn--danger {
                 background: rgba(214, 54, 56, 0.2);
                 border: 1px solid rgba(214, 54, 56, 0.5);
@@ -371,21 +352,6 @@ function unity_render_otc_dashboard_html($is_standalone = false) {
             }
             .unity-otc-btn--danger:hover {
                 background: #d63638;
-                color: #fff;
-            }
-            .unity-otc-btn--row-del {
-                background: transparent;
-                border: 1px solid #dcdcde;
-                color: #b32d2e;
-                padding: 4px 8px;
-                border-radius: 3px;
-                font-size: 11px;
-                cursor: pointer;
-                transition: all 0.2s;
-            }
-            .unity-otc-btn--row-del:hover {
-                background: #d63638;
-                border-color: #d63638;
                 color: #fff;
             }
             .unity-otc-notice {
@@ -410,7 +376,7 @@ function unity_render_otc_dashboard_html($is_standalone = false) {
                 background: #fff;
                 border: 1px solid #dcdcde;
                 border-radius: 6px;
-                padding: 18px 20px;
+                padding: 22px 24px;
                 box-shadow: 0 1px 3px rgba(0,0,0,0.04);
                 position: relative;
                 overflow: hidden;
@@ -432,33 +398,32 @@ function unity_render_otc_dashboard_html($is_standalone = false) {
 
             .unity-otc-stat-label {
                 font-size: 12px;
-                font-weight: 600;
+                font-weight: 700;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
                 color: #646970;
-                margin-bottom: 6px;
+                margin-bottom: 8px;
             }
             .unity-otc-stat-value {
-                font-size: 32px;
-                font-weight: 700;
+                font-size: 38px;
+                font-weight: 800;
                 color: #1d2327;
                 line-height: 1.1;
             }
             .unity-otc-stat-sub {
-                font-size: 11px;
+                font-size: 12px;
                 color: #8c8f94;
-                margin-top: 4px;
+                margin-top: 6px;
             }
 
             .unity-otc-drinks-row {
                 background: #fff;
                 border: 1px solid #dcdcde;
                 border-radius: 6px;
-                padding: 16px 20px;
-                margin-bottom: 24px;
+                padding: 18px 24px;
                 display: flex;
                 align-items: center;
-                gap: 20px;
+                gap: 16px;
                 flex-wrap: wrap;
             }
             .unity-otc-drinks-title {
@@ -466,162 +431,40 @@ function unity_render_otc_dashboard_html($is_standalone = false) {
                 font-weight: 700;
                 text-transform: uppercase;
                 color: #1d2327;
+                margin-right: 8px;
             }
             .unity-otc-drink-pill {
                 display: inline-flex;
                 align-items: center;
-                gap: 8px;
+                gap: 10px;
                 background: #f0f0f1;
                 border: 1px solid #c3c4c7;
                 border-radius: 20px;
-                padding: 6px 14px;
-                font-size: 12px;
+                padding: 8px 16px;
+                font-size: 13px;
                 font-weight: 600;
                 color: #2c3338;
             }
             .unity-otc-drink-pill strong {
                 background: #004BA6;
                 color: #fff;
-                border-radius: 10px;
-                padding: 2px 8px;
-                font-size: 11px;
-            }
-
-            .unity-otc-table-card {
-                background: #fff;
-                border: 1px solid #dcdcde;
-                border-radius: 6px;
-                overflow: hidden;
-                box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-            }
-            .unity-otc-toolbar {
-                padding: 16px 20px;
-                border-bottom: 1px solid #dcdcde;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                flex-wrap: wrap;
-                gap: 12px;
-                background: #f6f7f7;
-            }
-            .unity-otc-filters {
-                display: flex;
-                gap: 6px;
-                flex-wrap: wrap;
-            }
-            .unity-otc-filter-btn {
-                background: #fff;
-                border: 1px solid #c3c4c7;
-                padding: 6px 12px;
-                border-radius: 4px;
+                border-radius: 12px;
+                padding: 2px 10px;
                 font-size: 12px;
-                color: #2c3338;
-                text-decoration: none;
-                font-weight: 500;
-            }
-            .unity-otc-filter-btn:hover {
-                background: #f0f0f1;
-                color: #1d2327;
-            }
-            .unity-otc-filter-btn.is-active {
-                background: #004BA6;
-                border-color: #004BA6;
-                color: #fff;
-            }
-            .unity-otc-search {
-                padding: 6px 12px;
-                border: 1px solid #8c8f94;
-                border-radius: 4px;
-                font-size: 13px;
-                width: 220px;
-            }
-
-            .unity-otc-table {
-                width: 100%;
-                border-collapse: collapse;
-                text-align: left;
-            }
-            .unity-otc-table th {
-                background: #f6f7f7;
-                color: #50575e;
-                font-size: 12px;
-                font-weight: 600;
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
-                padding: 12px 18px;
-                border-bottom: 1px solid #dcdcde;
-            }
-            .unity-otc-table td {
-                padding: 12px 18px;
-                border-bottom: 1px solid #f0f0f1;
-                font-size: 13px;
-                color: #2c3338;
-            }
-            .unity-otc-table tr:last-child td {
-                border-bottom: none;
-            }
-            .unity-otc-table tr:hover td {
-                background: #fbfbfb;
-            }
-
-            .unity-otc-site-badge {
-                display: inline-block;
-                padding: 3px 8px;
-                border-radius: 3px;
-                font-size: 11px;
-                font-weight: 600;
-                text-transform: uppercase;
-            }
-            .unity-otc-site-badge--lichfield { background: #e7f5ea; color: #008a20; }
-            .unity-otc-site-badge--fradley   { background: #fcf4dd; color: #996800; }
-            .unity-otc-site-badge--burton    { background: #fce8e8; color: #b32d2e; }
-            .unity-otc-site-badge--tamworth  { background: #f0ecf8; color: #5b4291; }
-            .unity-otc-site-badge--other     { background: #f0f0f1; color: #50575e; }
-
-            .unity-otc-drink-badge {
-                display: inline-block;
-                padding: 3px 8px;
-                border-radius: 3px;
-                font-size: 12px;
-                font-weight: 600;
-                background: #111;
-                color: #fff;
-            }
-            .unity-otc-drink-badge--rosa {
-                background: #7a1c43;
-                color: #fff;
-            }
-            .unity-otc-drink-badge--fiesta {
-                background: #187d71;
-                color: #fff;
-            }
-            .unity-otc-drink-badge--water {
-                background: #0073aa;
-                color: #fff;
-            }
-
-            .unity-otc-empty {
-                padding: 48px 24px;
-                text-align: center;
-                color: #646970;
-            }
-            .unity-otc-empty p {
-                font-size: 15px;
-                margin-bottom: 8px;
             }
         </style>
 
         <div class="unity-otc-header">
             <div>
                 <h1>⚡ Gym Unity OTC Sales</h1>
-                <p>Track drink sales per site from day pass kiosks</p>
+                <p>Live tally of drink sales per site from day pass kiosks</p>
             </div>
             <div class="unity-otc-header-actions">
-                <a href="<?php echo esc_url(remove_query_arg(['export', 'deleted', 'cleared'])); ?>" class="unity-otc-btn">🔄 Refresh</a>
+                <a href="<?php echo esc_url(remove_query_arg(['cleared'])); ?>" class="unity-otc-btn">🔄 Refresh</a>
                 <?php if ($total > 0): ?>
-                    <form method="POST" action="" style="display:inline;" onsubmit="return confirm('⚠️ Are you sure you want to delete ALL test sales? This will clear the table completely.');">
+                    <form method="POST" action="" style="display:inline;" onsubmit="return confirm('⚠️ Are you sure you want to reset the tally? This will reset all counts to 0.');">
                         <input type="hidden" name="otc_action" value="clear_all">
-                        <button type="submit" class="unity-otc-btn unity-otc-btn--danger">🗑️ Clear All Sales</button>
+                        <button type="submit" class="unity-otc-btn unity-otc-btn--danger">🗑️ Reset Tally</button>
                     </form>
                 <?php endif; ?>
             </div>
@@ -629,17 +472,13 @@ function unity_render_otc_dashboard_html($is_standalone = false) {
 
         <?php if (isset($_GET['cleared'])): ?>
             <div class="unity-otc-notice unity-otc-notice--success">
-                ✓ All OTC sales records have been cleared.
-            </div>
-        <?php elseif (isset($_GET['deleted'])): ?>
-            <div class="unity-otc-notice unity-otc-notice--success">
-                ✓ Sale record deleted successfully.
+                ✓ OTC sales tally has been reset to 0.
             </div>
         <?php endif; ?>
 
         <div class="unity-otc-stats-grid">
             <div class="unity-otc-stat-card unity-otc-stat-card--total">
-                <div class="unity-otc-stat-label">Total OTC Claims</div>
+                <div class="unity-otc-stat-label">Total Sold</div>
                 <div class="unity-otc-stat-value"><?php echo (int)$total; ?></div>
                 <div class="unity-otc-stat-sub">Across all sites</div>
             </div>
@@ -688,60 +527,6 @@ function unity_render_otc_dashboard_html($is_standalone = false) {
                     Other
                     <strong><?php echo (int)$byDrink['Other']; ?></strong>
                 </span>
-            <?php endif; ?>
-        </div>
-
-        <div class="unity-otc-table-card">
-            <?php if (empty($sales)): ?>
-                <div class="unity-otc-empty">
-                    <p>No OTC drink sales recorded yet.</p>
-                    <small>When visitors claim a drink during checkout, it will be counted and displayed here.</small>
-                </div>
-            <?php else: ?>
-                <table class="unity-otc-table" id="unityOtcTable">
-                    <thead>
-                        <tr>
-                            <th>Date &amp; Time</th>
-                            <th>Site</th>
-                            <th>Drink Claimed</th>
-                            <th style="text-align:right;">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php foreach ($sales as $sale):
-                            $saleId = $sale['id'] ?? '';
-                            $site = $sale['site'] ?? 'Other';
-                            $siteClass = strtolower($site);
-                            if (!in_array($siteClass, ['lichfield', 'fradley', 'burton', 'tamworth'])) $siteClass = 'other';
-                            $drink = $sale['drink'] ?? '';
-                            $isFiesta = strpos($drink, 'Fiesta') !== false || strpos($drink, 'Guava') !== false || strpos($drink, 'guva') !== false;
-                            $isRosa = strpos($drink, 'Rosa') !== false;
-                            $isWater = strpos($drink, 'Water') !== false;
-                            $drinkBadgeClass = $isFiesta ? 'unity-otc-drink-badge--fiesta' : ($isRosa ? 'unity-otc-drink-badge--rosa' : ($isWater ? 'unity-otc-drink-badge--water' : ''));
-                        ?>
-                            <tr>
-                                <td><?php echo esc_html($sale['created_at'] ?? ''); ?></td>
-                                <td>
-                                    <span class="unity-otc-site-badge unity-otc-site-badge--<?php echo esc_attr($siteClass); ?>">
-                                        <?php echo esc_html($site); ?>
-                                    </span>
-                                </td>
-                                <td>
-                                    <span class="unity-otc-drink-badge <?php echo esc_attr($drinkBadgeClass); ?>">
-                                        <?php echo esc_html($drink); ?>
-                                    </span>
-                                </td>
-                                <td style="text-align:right;">
-                                    <form method="POST" action="" style="display:inline;" onsubmit="return confirm('Delete this sale record?');">
-                                        <input type="hidden" name="otc_action" value="delete_one">
-                                        <input type="hidden" name="sale_id" value="<?php echo esc_attr($saleId); ?>">
-                                        <button type="submit" class="unity-otc-btn--row-del" title="Delete record">Delete</button>
-                                    </form>
-                                </td>
-                            </tr>
-                        <?php endforeach; ?>
-                    </tbody>
-                </table>
             <?php endif; ?>
         </div>
     </div>
