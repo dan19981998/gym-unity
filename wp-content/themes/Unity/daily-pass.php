@@ -23,9 +23,9 @@ $dp_ultra_path = __DIR__ . '/ultra.png';
 if (!file_exists($dp_ultra_path)) $dp_ultra_path = __DIR__ . '/assets/images/ultra.png';
 $dp_ultra_src = file_exists($dp_ultra_path) ? 'data:image/png;base64,' . base64_encode(file_get_contents($dp_ultra_path)) : (function_exists('get_template_directory_uri') ? esc_url(get_template_directory_uri() . '/assets/images/ultra.png') : '');
 
-$dp_rosa_path = __DIR__ . '/rosa.png';
-if (!file_exists($dp_rosa_path)) $dp_rosa_path = __DIR__ . '/assets/images/rosa.png';
-$dp_rosa_src = file_exists($dp_rosa_path) ? 'data:image/png;base64,' . base64_encode(file_get_contents($dp_rosa_path)) : (function_exists('get_template_directory_uri') ? esc_url(get_template_directory_uri() . '/assets/images/rosa.png') : '');
+$dp_guva_path = __DIR__ . '/guva.png';
+if (!file_exists($dp_guva_path)) $dp_guva_path = __DIR__ . '/assets/images/guva.png';
+$dp_guva_src = file_exists($dp_guva_path) ? 'data:image/png;base64,' . base64_encode(file_get_contents($dp_guva_path)) : (function_exists('get_template_directory_uri') ? esc_url(get_template_directory_uri() . '/assets/images/guva.png') : '');
 
 $dp_water_path = __DIR__ . '/water.webp';
 if (!file_exists($dp_water_path)) $dp_water_path = __DIR__ . '/assets/images/water.webp';
@@ -359,13 +359,13 @@ if (file_exists($dp_water_path)) {
         <button type="button" class="drink-popup__select-btn">+ Add To Workout</button>
       </div>
 
-      <div class="drink-popup__card" data-drink="Monster Ultra Rosa" role="button" tabindex="0">
+      <div class="drink-popup__card" data-drink="Monster Ultra Fiesta" role="button" tabindex="0">
         <span class="drink-popup__badge">Zero Sugar</span>
         <div class="drink-popup__image-wrap">
-          <img src="<?php echo $dp_rosa_src; ?>" alt="Monster Ultra Rosa" class="drink-popup__can-img">
+          <img src="<?php echo $dp_guva_src; ?>" alt="Monster Ultra Fiesta" class="drink-popup__can-img">
         </div>
-        <h3 class="drink-popup__drink-title">Monster Ultra Rosa</h3>
-        <p class="drink-popup__drink-desc">Berry Blend • 500ml</p>
+        <h3 class="drink-popup__drink-title">Monster Ultra Fiesta</h3>
+        <p class="drink-popup__drink-desc">Mango &amp; Guava • 500ml</p>
         <button type="button" class="drink-popup__select-btn">+ Add To Workout</button>
       </div>
 
@@ -945,7 +945,7 @@ if (file_exists($dp_water_path)) {
 
                 var DRINK_IMAGES = {
                     "Monster Ultra": "<?php echo $dp_ultra_src; ?>",
-                    "Monster Ultra Rosa": "<?php echo $dp_rosa_src; ?>",
+                    "Monster Ultra Fiesta": "<?php echo $dp_guva_src; ?>",
                     "Still Spring Water": "<?php echo $dp_water_src; ?>"
                 };
 
@@ -959,7 +959,9 @@ if (file_exists($dp_water_path)) {
                         drinkImgEl.style.display = "none";
                     }
                     if (drinkDescEl) {
-                        if (selectedDrink.indexOf("Rosa") !== -1) {
+                        if (selectedDrink.indexOf("Fiesta") !== -1 || selectedDrink.indexOf("Guava") !== -1 || selectedDrink.indexOf("guva") !== -1) {
+                            drinkDescEl.textContent = "Zero Sugar • Mango & Guava • 500ml";
+                        } else if (selectedDrink.indexOf("Rosa") !== -1) {
                             drinkDescEl.textContent = "Zero Sugar • Berry Blend • 500ml";
                         } else if (selectedDrink.indexOf("Water") !== -1) {
                             drinkDescEl.textContent = "Still Spring Water • Chilled • 500ml";

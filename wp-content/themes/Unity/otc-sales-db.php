@@ -169,10 +169,10 @@ function unity_get_otc_summary() {
             'Other'     => 0,
         ],
         'by_drink' => [
-            'Monster Ultra'      => 0,
-            'Monster Ultra Rosa' => 0,
-            'Still Spring Water' => 0,
-            'Other'              => 0,
+            'Monster Ultra'        => 0,
+            'Monster Ultra Fiesta' => 0,
+            'Still Spring Water'   => 0,
+            'Other'                => 0,
         ],
         'recent' => array_slice($all, 0, 100),
     ];
@@ -186,8 +186,8 @@ function unity_get_otc_summary() {
         }
 
         $drink = $item['drink'] ?? 'Other';
-        if (strpos($drink, 'Rosa') !== false) {
-            $summary['by_drink']['Monster Ultra Rosa']++;
+        if (strpos($drink, 'Fiesta') !== false || strpos($drink, 'Guava') !== false || strpos($drink, 'Rosa') !== false) {
+            $summary['by_drink']['Monster Ultra Fiesta']++;
         } elseif (strpos($drink, 'Water') !== false) {
             $summary['by_drink']['Still Spring Water']++;
         } elseif (strpos($drink, 'Ultra') !== false) {
@@ -499,6 +499,10 @@ function unity_render_otc_dashboard_html($is_standalone = false) {
                 background: #7a1c43;
                 color: #fff;
             }
+            .unity-otc-drink-badge--fiesta {
+                background: #187d71;
+                color: #fff;
+            }
             .unity-otc-drink-badge--water {
                 background: #0073aa;
                 color: #fff;
@@ -565,8 +569,8 @@ function unity_render_otc_dashboard_html($is_standalone = false) {
                 <strong><?php echo (int)($byDrink['Monster Ultra'] ?? 0); ?></strong>
             </span>
             <span class="unity-otc-drink-pill">
-                Monster Ultra Rosa
-                <strong><?php echo (int)($byDrink['Monster Ultra Rosa'] ?? 0); ?></strong>
+                Monster Ultra Fiesta
+                <strong><?php echo (int)($byDrink['Monster Ultra Fiesta'] ?? 0); ?></strong>
             </span>
             <span class="unity-otc-drink-pill">
                 Still Spring Water
@@ -616,9 +620,10 @@ function unity_render_otc_dashboard_html($is_standalone = false) {
                             $siteClass = strtolower($site);
                             if (!in_array($siteClass, ['lichfield', 'fradley', 'burton', 'tamworth'])) $siteClass = 'other';
                             $drink = $sale['drink'] ?? '';
+                            $isFiesta = strpos($drink, 'Fiesta') !== false || strpos($drink, 'Guava') !== false || strpos($drink, 'guva') !== false;
                             $isRosa = strpos($drink, 'Rosa') !== false;
                             $isWater = strpos($drink, 'Water') !== false;
-                            $drinkBadgeClass = $isRosa ? 'unity-otc-drink-badge--rosa' : ($isWater ? 'unity-otc-drink-badge--water' : '');
+                            $drinkBadgeClass = $isFiesta ? 'unity-otc-drink-badge--fiesta' : ($isRosa ? 'unity-otc-drink-badge--rosa' : ($isWater ? 'unity-otc-drink-badge--water' : ''));
                         ?>
                             <tr>
                                 <td><?php echo esc_html($sale['created_at'] ?? ''); ?></td>
