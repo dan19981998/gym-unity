@@ -201,6 +201,46 @@ function unity_get_otc_summary() {
 }
 
 /**
+ * Delete a single OTC sale by ID
+ */
+function unity_delete_otc_sale($id) {
+    global $wpdb;
+    if (isset($wpdb) && is_object($wpdb)) {
+        $table = $wpdb->prefix . 'unity_otc_sales';
+        $wpdb->delete($table, ['id' => (int)$id], ['%d']);
+    }
+
+    $jsonFile = __DIR__ . '/otc-sales.json';
+    if (file_exists($jsonFile)) {
+        $decoded = json_decode(file_get_contents($jsonFile), true);
+        if (is_array($decoded)) {
+            $filtered = array_values(array_filter($decoded, function($item) use ($id) {
+                return (string)($item['id'] ?? '') !== (string)$id;
+            }));
+            @file_put_contents($jsonFile, json_encode($filtered, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+        }
+    }
+    return true;
+}
+
+/**
+ * Clear all recorded OTC sales
+ */
+function unity_clear_all_otc_sales() {
+    global $wpdb;
+    if (isset($wpdb) && is_object($wpdb)) {
+        $table = $wpdb->prefix . 'unity_otc_sales';
+        $wpdb->query("TRUNCATE TABLE $table");
+    }
+
+    $jsonFile = __DIR__ . '/otc-sales.json';
+    if (file_exists($jsonFile)) {
+        @file_put_contents($jsonFile, json_encode([], JSON_PRETTY_PRINT));
+    }
+    return true;
+}
+
+/**
  * Handle CSV Export
  */
 function unity_export_otc_sales_csv() {
@@ -235,9 +275,25 @@ function unity_render_otc_dashboard_html($is_standalone = false) {
         unity_export_otc_sales_csv();
     }
 
-    $siteFilter = isset($_GET['site_filter']) ? sanitize_text_field($_GET['site_filter']) : 'all';
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (isset($_POST['otc_action']) && $_POST['otc_action'] === 'clear_all') {
+            unity_clear_all_otc_sales();
+            $redirect = remove_query_arg(['export', 'deleted', 'cleared']);
+            echo '<script>window.location.href = "' . esc_url(add_query_arg('cleared', '1', $redirect)) . '";</script>';
+            echo '<meta http-equiv="refresh" content="0;url=' . esc_url(add_query_arg('cleared', '1', $redirect)) . '">';
+            exit;
+        }
+        if (isset($_POST['otc_action']) && $_POST['otc_action'] === 'delete_one' && !empty($_POST['sale_id'])) {
+            unity_delete_otc_sale($_POST['sale_id']);
+            $redirect = remove_query_arg(['export', 'deleted', 'cleared']);
+            echo '<script>window.location.href = "' . esc_url(add_query_arg('deleted', '1', $redirect)) . '";</script>';
+            echo '<meta http-equiv="refresh" content="0;url=' . esc_url(add_query_arg('deleted', '1', $redirect)) . '">';
+            exit;
+        }
+    }
+
     $summary = unity_get_otc_summary();
-    $sales = unity_get_otc_sales($siteFilter);
+    $sales = unity_get_otc_sales();
     $total = $summary['total'];
     $bySite = $summary['by_site'];
     $byDrink = $summary['by_drink'];
@@ -307,6 +363,42 @@ function unity_render_otc_dashboard_html($is_standalone = false) {
             }
             .unity-otc-btn--secondary:hover {
                 background: rgba(255,255,255,0.25);
+            }
+            .unity-otc-btn--danger {
+                background: rgba(214, 54, 56, 0.2);
+                border: 1px solid rgba(214, 54, 56, 0.5);
+                color: #ff8082;
+            }
+            .unity-otc-btn--danger:hover {
+                background: #d63638;
+                color: #fff;
+            }
+            .unity-otc-btn--row-del {
+                background: transparent;
+                border: 1px solid #dcdcde;
+                color: #b32d2e;
+                padding: 4px 8px;
+                border-radius: 3px;
+                font-size: 11px;
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+            .unity-otc-btn--row-del:hover {
+                background: #d63638;
+                border-color: #d63638;
+                color: #fff;
+            }
+            .unity-otc-notice {
+                padding: 12px 18px;
+                border-radius: 4px;
+                margin-bottom: 20px;
+                font-size: 13px;
+                font-weight: 500;
+            }
+            .unity-otc-notice--success {
+                background: #edfaef;
+                border-left: 4px solid #00a32a;
+                color: #135e26;
             }
             .unity-otc-stats-grid {
                 display: grid;
@@ -522,13 +614,28 @@ function unity_render_otc_dashboard_html($is_standalone = false) {
         <div class="unity-otc-header">
             <div>
                 <h1>⚡ Gym Unity OTC Sales</h1>
-                <p>Track Monster Energy drink claims per site from day pass kiosks</p>
+                <p>Track drink sales per site from day pass kiosks</p>
             </div>
             <div class="unity-otc-header-actions">
-                <a href="<?php echo esc_url(add_query_arg('export', 'csv')); ?>" class="unity-otc-btn unity-otc-btn--secondary">📥 Download CSV</a>
-                <a href="<?php echo esc_url(remove_query_arg(['export'])); ?>" class="unity-otc-btn">🔄 Refresh</a>
+                <a href="<?php echo esc_url(remove_query_arg(['export', 'deleted', 'cleared'])); ?>" class="unity-otc-btn">🔄 Refresh</a>
+                <?php if ($total > 0): ?>
+                    <form method="POST" action="" style="display:inline;" onsubmit="return confirm('⚠️ Are you sure you want to delete ALL test sales? This will clear the table completely.');">
+                        <input type="hidden" name="otc_action" value="clear_all">
+                        <button type="submit" class="unity-otc-btn unity-otc-btn--danger">🗑️ Clear All Sales</button>
+                    </form>
+                <?php endif; ?>
             </div>
         </div>
+
+        <?php if (isset($_GET['cleared'])): ?>
+            <div class="unity-otc-notice unity-otc-notice--success">
+                ✓ All OTC sales records have been cleared.
+            </div>
+        <?php elseif (isset($_GET['deleted'])): ?>
+            <div class="unity-otc-notice unity-otc-notice--success">
+                ✓ Sale record deleted successfully.
+            </div>
+        <?php endif; ?>
 
         <div class="unity-otc-stats-grid">
             <div class="unity-otc-stat-card unity-otc-stat-card--total">
@@ -585,21 +692,10 @@ function unity_render_otc_dashboard_html($is_standalone = false) {
         </div>
 
         <div class="unity-otc-table-card">
-            <div class="unity-otc-toolbar">
-                <div class="unity-otc-filters">
-                    <a href="<?php echo esc_url(remove_query_arg('site_filter')); ?>" class="unity-otc-filter-btn <?php echo ($siteFilter === 'all' || empty($siteFilter)) ? 'is-active' : ''; ?>">All Sites (<?php echo (int)$total; ?>)</a>
-                    <a href="<?php echo esc_url(add_query_arg('site_filter', 'lichfield')); ?>" class="unity-otc-filter-btn <?php echo strtolower($siteFilter) === 'lichfield' ? 'is-active' : ''; ?>">Lichfield (<?php echo (int)($bySite['Lichfield'] ?? 0); ?>)</a>
-                    <a href="<?php echo esc_url(add_query_arg('site_filter', 'fradley')); ?>" class="unity-otc-filter-btn <?php echo strtolower($siteFilter) === 'fradley' ? 'is-active' : ''; ?>">Fradley (<?php echo (int)($bySite['Fradley'] ?? 0); ?>)</a>
-                    <a href="<?php echo esc_url(add_query_arg('site_filter', 'burton')); ?>" class="unity-otc-filter-btn <?php echo strtolower($siteFilter) === 'burton' ? 'is-active' : ''; ?>">Burton (<?php echo (int)($bySite['Burton'] ?? 0); ?>)</a>
-                    <a href="<?php echo esc_url(add_query_arg('site_filter', 'tamworth')); ?>" class="unity-otc-filter-btn <?php echo strtolower($siteFilter) === 'tamworth' ? 'is-active' : ''; ?>">Tamworth (<?php echo (int)($bySite['Tamworth'] ?? 0); ?>)</a>
-                </div>
-                <input type="text" id="unityOtcSearch" class="unity-otc-search" placeholder="Search name, phone, email...">
-            </div>
-
             <?php if (empty($sales)): ?>
                 <div class="unity-otc-empty">
-                    <p>No OTC drink claims recorded yet<?php echo $siteFilter !== 'all' ? ' for ' . esc_html(ucfirst($siteFilter)) : ''; ?>.</p>
-                    <small>When visitors choose a Monster drink during the day pass checkout, claims will appear here automatically.</small>
+                    <p>No OTC drink sales recorded yet.</p>
+                    <small>When visitors claim a drink during checkout, it will be counted and displayed here.</small>
                 </div>
             <?php else: ?>
                 <table class="unity-otc-table" id="unityOtcTable">
@@ -607,15 +703,13 @@ function unity_render_otc_dashboard_html($is_standalone = false) {
                         <tr>
                             <th>Date &amp; Time</th>
                             <th>Site</th>
-                            <th>Drink Flavour</th>
-                            <th>Customer Name</th>
-                            <th>Phone</th>
-                            <th>Email</th>
-                            <th>Visit Date</th>
+                            <th>Drink Claimed</th>
+                            <th style="text-align:right;">Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php foreach ($sales as $sale):
+                            $saleId = $sale['id'] ?? '';
                             $site = $sale['site'] ?? 'Other';
                             $siteClass = strtolower($site);
                             if (!in_array($siteClass, ['lichfield', 'fradley', 'burton', 'tamworth'])) $siteClass = 'other';
@@ -637,29 +731,17 @@ function unity_render_otc_dashboard_html($is_standalone = false) {
                                         <?php echo esc_html($drink); ?>
                                     </span>
                                 </td>
-                                <td><strong><?php echo esc_html($sale['customer_name'] ?? ''); ?></strong></td>
-                                <td><a href="tel:<?php echo esc_attr($sale['phone'] ?? ''); ?>"><?php echo esc_html($sale['phone'] ?? ''); ?></a></td>
-                                <td><a href="mailto:<?php echo esc_attr($sale['email'] ?? ''); ?>"><?php echo esc_html($sale['email'] ?? ''); ?></a></td>
-                                <td><?php echo esc_html($sale['visit_date'] ?? '—'); ?></td>
+                                <td style="text-align:right;">
+                                    <form method="POST" action="" style="display:inline;" onsubmit="return confirm('Delete this sale record?');">
+                                        <input type="hidden" name="otc_action" value="delete_one">
+                                        <input type="hidden" name="sale_id" value="<?php echo esc_attr($saleId); ?>">
+                                        <button type="submit" class="unity-otc-btn--row-del" title="Delete record">Delete</button>
+                                    </form>
+                                </td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>
                 </table>
-                <script>
-                    (function() {
-                        var search = document.getElementById('unityOtcSearch');
-                        var table = document.getElementById('unityOtcTable');
-                        if (!search || !table) return;
-                        search.addEventListener('input', function() {
-                            var q = this.value.toLowerCase().trim();
-                            var rows = table.querySelectorAll('tbody tr');
-                            for (var i = 0; i < rows.length; i++) {
-                                var text = rows[i].textContent.toLowerCase();
-                                rows[i].style.display = text.indexOf(q) !== -1 ? '' : 'none';
-                            }
-                        });
-                    })();
-                </script>
             <?php endif; ?>
         </div>
     </div>
